@@ -49,8 +49,8 @@
 | 19 | 2026-11-11 | 이우진 | [World Action Models are Zero-shot Policies](https://dreamzero0.github.io/)<br>(arXiv 2026) | [YouTube](https://youtu.be/C_ZT7WAxC14 ) / Review |
 | 20 | 2026-11-18 | 김해람 | [Few-Shot Residual Adaptation of Pretrained Latent World Models](https://arxiv.org/abs/2611.13592)<br>(arXiv 2026) | [YouTube](https://www.youtube.com/watch?v=-2imsIjTkHo&list=PLyP9gclj-bv5Iyw74oNIj47zwbka8MAFz&index=1) / Review |
 | 21 | 2026-11-25 | 김민수 |  | YouTube / Review |
-| 22 | 2026-12-02 |  |  | YouTube / Review |
-| 23 | 2026-12-09 |  |  | YouTube / Review |
+| 22 | 2026-12-02 | 유정화 |  | YouTube / Review |
+| 23 | 2026-12-09 | 유지형 |  | YouTube / Review |
 | 24 | 2026-12-16 |  |  | YouTube / Review |
 | 25 | 2026-12-23 |  |  | YouTube / Review |
 
