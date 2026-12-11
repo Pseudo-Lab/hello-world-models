@@ -50,7 +50,7 @@
 | 20 | 2026-11-18 | 김해람 | [Few-Shot Residual Adaptation of Pretrained Latent World Models](https://arxiv.org/abs/2611.13592)<br>(arXiv 2026) | [YouTube](https://www.youtube.com/watch?v=-2imsIjTkHo&list=PLyP9gclj-bv5Iyw74oNIj47zwbka8MAFz&index=1) / Review |
 | 21 | 2026-11-25 | 김민수 |  | YouTube / Review |
 | 22 | 2026-12-02 | 유정화 |  | YouTube / Review |
-| 23 | 2026-12-09 | 유지형 |  | YouTube / Review |
+| 23 | 2026-12-09 | 유지형 | [Mundo:Towards Customizable World Models](https://arxiv.org/abs/2611.37932)<br>(arXiv 2026) | YouTube / Review |
 | 24 | 2026-12-16 |  |  | YouTube / Review |
 | 25 | 2026-12-23 |  |  | YouTube / Review |
 
