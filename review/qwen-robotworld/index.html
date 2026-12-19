@@ -1,0 +1,3279 @@
+<!DOCTYPE html><html lang="ko" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="World Models 논문 리뷰 및 스터디 자료">
+      
+      
+      
+      
+        <link rel="prev" href="../mundo/">
+      
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.7">
+    
+    
+  <title>Hello, World! — World Models Study</title>
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.8608ea7d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <script>
+    /* 페이지를 그리기 전에 목차 접힘 상태를 적용해 깜빡임을 막는다 */
+    try {
+      if (localStorage.getItem("hwm.sidebarCollapsed") === "1") {
+        document.documentElement.classList.add("sidebar-collapsed")
+      }
+    } catch (e) {}
+  </script>
+
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#qwen-robotworld-technical-report-unifying-embodied-world-modeling-through-language-conditioned-video-generation" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <button class="md-header__button md-icon sidebar-toggle" type="button" aria-label="목차 접기 ([)" title="목차 접기 ([)" aria-pressed="false">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </button>
+    <a href="../.." title="홈" class="md-header__button md-logo" aria-label="홈" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Hello, World! — World Models Study
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Qwen-RobotWorld
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Pseudo-Lab/hello-world-models" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    Pseudo-Lab/hello-world-models
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Hello, World!" class="md-nav__button md-logo" aria-label="Hello, World!" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path></svg>
+
+    </a>
+    Hello, World!
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Pseudo-Lab/hello-world-models" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    Pseudo-Lab/hello-world-models
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Overview
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Overview
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../season1-review/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Season 1 Review (2026)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wm-robot-survey/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    World Model for Robot Learning Survey (2026)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Model-Based RL
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Model-Based RL
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../world-models/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    World Models (2018)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../planet/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PlaNet (2019)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dreamer/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Dreamer (2020)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../muzero/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MuZero (2020)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dreamer-v2/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DreamerV2 (2021)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dreamer-v3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DreamerV3 (2023)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dreamer-v4/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DreamerV4 (2025)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Sequence-Based World Models
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Sequence-Based World Models
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trajectory-transformer/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Trajectory Transformer (2021)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Predictive World Models
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Predictive World Models
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../v-jepa/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    V-JEPA (2023)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Generative World Models
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Generative World Models
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gaia-1/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GAIA-1 (2023)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../genie/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Genie (2024)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cosmos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cosmos (2025)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mundo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MUNDO (2026)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Qwen-RobotWorld (2026)
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Qwen-RobotWorld (2026)
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      Summary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-motivation-action-domain" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Motivation — action 표현이 domain마다 다르다
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Motivation — action 표현이 domain마다 다르다">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-world-model-action" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 World model과 action
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 기존 접근의 한계
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-language-action-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 Language를 공통 action interface로
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-data-embodied-world-knowledge-ewk" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Data — Embodied World Knowledge (EWK)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Data — Embodied World Knowledge (EWK)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-action-language-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Action-language mapping
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-hierarchical-five-layer-annotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Hierarchical five-layer annotation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-ewk" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 EWK 데이터셋 구성
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-domain" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Domain별 데이터 소스
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-human-to-robot-transfer" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 Human-to-robot transfer 데이터
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-data-processing-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.6 Data processing pipeline
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Model
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 전체 구조
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-double-stream-mmdit" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Double-stream MMDiT
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-mllm-as-action-encoder" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 MLLM as action encoder
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-asymmetric-3d-rope" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Asymmetric 3D RoPE
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-scene2robot" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 Scene2Robot
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.5 Scene2Robot">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#first-frame-conditioning-ti2v-baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      First-frame conditioning (TI2V baseline)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multi-segment" class="md-nav__link">
+    <span class="md-ellipsis">
+      Multi-segment 확장
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-training" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Training
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Training">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-general-expert-joint-training" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 General + Expert joint training
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-pretraining" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Pretraining
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-sft-embodied" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 SFT — embodied 지식의 단계적 주입
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-training-objective-infrastructure" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 Training objective와 infrastructure
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-experiments" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Experiments
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Experiments">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 평가 설정
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-ewmbench" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 EWMBench
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-dreamgen-bench" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 DreamGen Bench
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-pbench" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 PBench
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-worldmodelbench" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.5 WorldModelBench
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-1-language-grounding" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.6 정성 분석 ① Language grounding
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-2-embodiment-task-viewpoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.7 정성 분석 ② Embodiment · task · viewpoint 일반화
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#58-zero-shot-robustness" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.8 Zero-shot robustness
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#59-cross-domain-generalization" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.9 Cross-domain generalization
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. 결론
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. 마무리
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      참고문헌
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      Summary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-motivation-action-domain" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Motivation — action 표현이 domain마다 다르다
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Motivation — action 표현이 domain마다 다르다">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-world-model-action" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 World model과 action
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 기존 접근의 한계
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-language-action-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 Language를 공통 action interface로
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-data-embodied-world-knowledge-ewk" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Data — Embodied World Knowledge (EWK)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Data — Embodied World Knowledge (EWK)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-action-language-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Action-language mapping
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-hierarchical-five-layer-annotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Hierarchical five-layer annotation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-ewk" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 EWK 데이터셋 구성
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-domain" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Domain별 데이터 소스
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-human-to-robot-transfer" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 Human-to-robot transfer 데이터
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-data-processing-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.6 Data processing pipeline
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Model
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 전체 구조
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-double-stream-mmdit" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Double-stream MMDiT
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-mllm-as-action-encoder" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 MLLM as action encoder
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-asymmetric-3d-rope" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Asymmetric 3D RoPE
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-scene2robot" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 Scene2Robot
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.5 Scene2Robot">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#first-frame-conditioning-ti2v-baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      First-frame conditioning (TI2V baseline)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multi-segment" class="md-nav__link">
+    <span class="md-ellipsis">
+      Multi-segment 확장
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-training" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Training
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Training">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-general-expert-joint-training" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 General + Expert joint training
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-pretraining" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Pretraining
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-sft-embodied" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 SFT — embodied 지식의 단계적 주입
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-training-objective-infrastructure" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 Training objective와 infrastructure
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-experiments" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Experiments
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Experiments">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 평가 설정
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-ewmbench" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 EWMBench
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-dreamgen-bench" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 DreamGen Bench
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-pbench" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 PBench
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-worldmodelbench" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.5 WorldModelBench
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-1-language-grounding" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.6 정성 분석 ① Language grounding
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-2-embodiment-task-viewpoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.7 정성 분석 ② Embodiment · task · viewpoint 일반화
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#58-zero-shot-robustness" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.8 Zero-shot robustness
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#59-cross-domain-generalization" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.9 Cross-domain generalization
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. 결론
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. 마무리
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      참고문헌
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="qwen-robotworld-technical-report-unifying-embodied-world-modeling-through-language-conditioned-video-generation">Qwen-RobotWorld Technical Report: Unifying Embodied World Modeling through Language-Conditioned Video Generation<a class="headerlink" href="#qwen-robotworld-technical-report-unifying-embodied-world-modeling-through-language-conditioned-video-generation" title="Permanent link">¶</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Information</p>
+<ul>
+<li><strong>Title:</strong> Qwen-RobotWorld Technical Report: Unifying Embodied World Modeling through Language-Conditioned Video Generation</li>
+<li><strong>Authors:</strong> Jie Zhang, Xiaoyue Chen, … Xiong-Hui Chen, Chenfei Wu (Qwen Team, 38명)</li>
+<li><strong>Venue:</strong> arXiv 2026</li>
+<li><strong>Paper:</strong> <a href="https://arxiv.org/abs/2606.17030">arXiv</a></li>
+<li><strong>Blog:</strong> <a href="https://qwen.ai/blog?id=qwen-robotworld">Qwen Blog</a></li>
+<li><strong>Presenter:</strong> <a href="https://github.com/Yoojihyeong566">유지형</a></li>
+<li><strong>Last updated:</strong> 2026-12-06</li>
+</ul>
+</div>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">¶</a></h2>
+<p>Qwen-RobotWorld는 Qwen 팀이 2026년 6월에 공개한 language-conditioned video world model이다. 로봇 manipulation, 자율주행, 실내 navigation, human-to-robot transfer에서 action을 모두 자연어로 표현하고 하나의 모델이 현재 장면과 자연어 action으로부터 미래 영상을 생성한다.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/qwen-robotworld/01_teaser.png" data-desc-position="bottom"><img alt="EWK 데이터, double-stream MMDiT 구조, benchmark 결과 요약" src="../../assets/qwen-robotworld/01_teaser.png" width="880"></a>
+<br>
+<figcaption>Teaser</figcaption>
+</figure>
+<ul>
+<li>World model을 상태 전이 함수 <span class="arithmatex">\(s_{t+1} = f(s_t, a_t)\)</span>로 보고 action <span class="arithmatex">\(a_t\)</span> 자리에 joint angle이나 waypoint 대신 자연어를 넣는다. 그러면 로봇 팔, 자동차, navigation agent가 모두 같은 language-conditioned video generation 문제가 된다.</li>
+<li>20종 이상의 embodiment와 500개 이상의 action category를 자연어로 옮긴 EWK(Embodied World Knowledge) 데이터셋을 만들었다. Video-text pair 약 860만 개, frame 2억 개 이상이며 caption은 다섯 layer로 나눈 annotation 절차로 작성한다.</li>
+<li>모델은 frozen Qwen2.5-VL 7B(action encoder), Wan-VAE(state encoder/decoder), 20B double-stream MMDiT(transition function)로 구성된다. 같은 backbone에 입력 방식만 바꾼 Scene2Robot으로 사람 시연 영상을 로봇 실행 영상으로 바꾼다.</li>
+<li>학습은 General + Expert curriculum을 따른다. General data로 visual prior를 먼저 갖춘 뒤 SFT에서 embodied data를 단계적으로 늘리되 모든 batch에 general data를 계속 섞는다.</li>
+<li>EWMBench(4.60)와 DreamGen Bench(4.952)에서 종합 1위, WorldModelBench(8.99)와 PBench(0.804)에서 open-source 1위를 기록했다.</li>
+<li>저자들은 이 모델을 policy 학습용 synthetic data 생성, policy 평가용 가상 환경, language-guided planning의 backbone으로 쓸 수 있다고 제시한다.</li>
+</ul>
+<h2 id="1-motivation-action-domain">1. Motivation — action 표현이 domain마다 다르다<a class="headerlink" href="#1-motivation-action-domain" title="Permanent link">¶</a></h2>
+<h3 id="11-world-model-action">1.1 World model과 action<a class="headerlink" href="#11-world-model-action" title="Permanent link">¶</a></h3>
+<p>Embodied intelligence는 agent가 물리 환경에서 지각하고, 추론하고, 행동해야 하는 AI다. 이런 시스템을 실제 세계에서 직접 학습시키면 비용이 크고 비효율적이며 안전 위험도 있다. 관측 데이터로 environment dynamics를 학습한 world model이 있으면 agent는 실제로 배포되지 않고도 그 안에서 행동을 익히고 다듬을 수 있다.</p>
+<p>World model은 현재 state와 action이 주어졌을 때 다음 state를 예측하는 state transition function으로 정의된다.</p>
+<div class="arithmatex">\[
+s_{t+1} = f(s_t,\, a_t)
+\]</div>
+<p>Video world model에서 state <span class="arithmatex">\(s_t\)</span>는 video frame이나 그 latent이고 모델은 현재 observation과 action을 condition으로 미래 frame을 생성한다. Action <span class="arithmatex">\(a_t\)</span>에는 low-level motor command, waypoint trajectory, 자연어 instruction 등 여러 형태가 있는데 이 논문은 그중 자연어를 쓴다.</p>
+<h3 id="12">1.2 기존 접근의 한계<a class="headerlink" href="#12" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>General video generation</th>
+<th>Domain-specific embodied model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>예</td>
+<td>Sora, Veo</td>
+<td>Cosmos, LVP, GigaWorld</td>
+</tr>
+<tr>
+<td>특징</td>
+<td>인터넷 규모 데이터로 학습한 visual prior</td>
+<td>tabletop, driving 같은 개별 시나리오에 맞춘 설계</td>
+</tr>
+<tr>
+<td>한계</td>
+<td>contact dynamics, rigid-body 제약, action과 결과의 관계 같은 embodied physics가 부정확</td>
+<td>joint angle·waypoint 같은 robot-specific action에 의존해 embodiment·task 간 일반화가 어려움</td>
+</tr>
+</tbody>
+</table>
+<p>범용 video 생성 모델은 visual prior는 풍부하지만 embodied physics를 정확히 모델링하지 못한다. Embodied 모델은 개별 시나리오에 맞춰져 있고 그 action 표현은 다른 embodiment나 task로 옮겨지지 않는다. 논문은 다양한 embodied 경험을 general visual prior에 grounding하고 그 연결 고리로 자연어를 쓰자고 제안한다. 비교 대상으로 자주 나오는 Cosmos는 이 스터디에서 <a href="../cosmos/">따로 리뷰</a>했다.</p>
+<h3 id="13-language-action-interface">1.3 Language를 공통 action interface로<a class="headerlink" href="#13-language-action-interface" title="Permanent link">¶</a></h3>
+<p>"pick up the red cup and place it on the shelf"라는 한 문장에는 동작 순서, 목표 상태, 물리적 제약이 함께 들어 있고 로봇의 관절 구조를 몰라도 된다. Language action은 두 방향으로 쓸 수 있다. 모델의 condition으로 넣어 state transition을 제어하는 input이 될 수도 있고, 생성된 video에서 거꾸로 추론해 action label로 쓰는 output이 될 수도 있다.</p>
+<p>Interface가 같으면 여러 domain을 함께 학습할 수 있다. Domain마다 배우는 물리 지식은 다르다.</p>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>보완되는 물리 지식</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manipulation</td>
+<td>좁은 workspace 안의 fine-grained contact physics, object 상태 변화</td>
+</tr>
+<tr>
+<td>Autonomous driving</td>
+<td>ego-motion parallax를 통한 multi-agent dynamics, 3D scene geometry</td>
+</tr>
+<tr>
+<td>Indoor navigation</td>
+<td>긴 horizon에 걸친 room-scale spatial reasoning</td>
+</tr>
+</tbody>
+</table>
+<p>논문은 이 domain들의 물리 지식이 충돌 없이 서로를 강화한다고 설명한다. 또 사람 시연 영상을 video editing으로 로봇 실행 영상으로 바꾸면 실제 로봇 수집의 한계를 넘어 embodied 학습 데이터를 늘릴 수 있다고 본다.</p>
+<h2 id="2-data-embodied-world-knowledge-ewk">2. Data — Embodied World Knowledge (EWK)<a class="headerlink" href="#2-data-embodied-world-knowledge-ewk" title="Permanent link">¶</a></h2>
+<h3 id="21-action-language-mapping">2.1 Action-language mapping<a class="headerlink" href="#21-action-language-mapping" title="Permanent link">¶</a></h3>
+<p>범용 embodied world model을 학습할 때는 데이터 양 말고도 어려운 점이 있다. 논문은 이를 representational heterogeneity, 즉 action을 기록하는 형식이 domain마다 다르다는 문제로 설명한다.</p>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Action 표현</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Robotic manipulation</td>
+<td>joint angle, end-effector waypoint</td>
+</tr>
+<tr>
+<td>Autonomous driving</td>
+<td>steering command, velocity profile</td>
+</tr>
+<tr>
+<td>Indoor navigation</td>
+<td>heading vector</td>
+</tr>
+</tbody>
+</table>
+<p>Visual state는 어느 domain이든 같은 pixel space에 있는데 action만 서로 호환되지 않는 형식이다. 논문은 여기에 fundamental asymmetry라는 이름을 붙였다. 형식이 다르니 domain마다 별도의 모델이나 interface가 필요해진다.</p>
+<p>이 문제는 action-language mapping framework로 푼다. 20종 이상의 robot embodiment와 500개 이상의 action category에서 나온 action을 모두 자연어로 옮긴다. 그러면 Franka gripper든 자율주행 차량이든 navigation agent든 같은 language-conditioned video generation task가 되고 하나의 diffusion transformer가 domain과 관계없이 같은 <span class="arithmatex">\(f\)</span>를 학습한다.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Low-level action</th>
+<th>Natural language action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>예시</td>
+<td>joint angle, force-torque command</td>
+<td>"grasp the red cup and lift it vertically"</td>
+</tr>
+<tr>
+<td>특성</td>
+<td>hardware-specific</td>
+<td>embodiment-agnostic</td>
+</tr>
+<tr>
+<td>Control interface</td>
+<td>embodiment마다 별도</td>
+<td>하나로 공유</td>
+</tr>
+</tbody>
+</table>
+<p>대신 caption 품질 요구가 높아진다. Robot metadata나 proprioceptive signal 없이 caption <span class="arithmatex">\(a_t\)</span>와 현재 frame <span class="arithmatex">\(s_t\)</span>만으로 <span class="arithmatex">\(s_{t+1}\)</span>을 예측해야 하므로, caption 하나하나가 그 자체로 완결된(self-contained) action specification이어야 한다.</p>
+<h3 id="22-hierarchical-five-layer-annotation">2.2 Hierarchical five-layer annotation<a class="headerlink" href="#22-hierarchical-five-layer-annotation" title="Permanent link">¶</a></h3>
+<p>Self-contained caption을 20종 이상의 embodiment, 500개 이상의 action category에서 일관되게 만들기 위해 annotation을 다섯 layer로 나눈다. Caption을 쓰기 전에 분석부터 거치게 한다.</p>
+<p>앞의 세 layer가 분석 단계이고 논문은 이를 structured chain-of-thought라고 부른다.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>작성 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Task Goal</td>
+<td><span class="arithmatex">\(s_t\)</span>에서 <span class="arithmatex">\(s_{t+1}\)</span>로 가면서 무엇이 바뀌어야 하는가 (high-level intent)</td>
+</tr>
+<tr>
+<td>2. Action Detail</td>
+<td>action을 궤적, micro-action(approach, grasp, lift 등), 속도, 힘으로 분해. egocentric·wrist·external 같은 viewpoint를 반드시 명시</td>
+</tr>
+<tr>
+<td>3. Physical Feedback</td>
+<td>물체 이동, 변형, 접촉 상태 변화처럼 영상에서 확인할 수 있는 결과</td>
+</tr>
+</tbody>
+</table>
+<p>뒤의 두 layer가 실제 학습에 쓰는 caption이다.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>길이</th>
+<th>담는 요소</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4. Comprehensive</td>
+<td>50–100 words</td>
+<td>viewpoint · agent · action · feedback</td>
+<td>정밀한 state transition 예측</td>
+</tr>
+<tr>
+<td>5. Concise</td>
+<td>15–30 words</td>
+<td>viewpoint · agent · key action</td>
+<td>짧은 high-level command 대응</td>
+</tr>
+</tbody>
+</table>
+<p>학습할 때는 두 caption을 50 대 50으로 sampling해 상세한 trajectory 지시와 짧은 task 명령을 모두 따르게 한다. Layer 3에서 영상으로 검증할 수 있는 결과만 적게 하므로, caption이 관측 가능한 물리적 결과에 묶인다.</p>
+<h3 id="23-ewk">2.3 EWK 데이터셋 구성<a class="headerlink" href="#23-ewk" title="Permanent link">¶</a></h3>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/qwen-robotworld/02_ewk_overview.png" data-desc-position="bottom"><img alt="EWK 데이터셋 구성: general world data와 네 축의 embodied data" src="../../assets/qwen-robotworld/02_ewk_overview.png" width="820"></a>
+<br>
+<figcaption>Figure 1</figcaption>
+</figure>
+<p>EWK는 general world data 위에 multi-embodiment, multi-task, multi-scenario, multi-view 네 축의 embodied data를 쌓은 구성이다.</p>
+<table>
+<thead>
+<tr>
+<th>구성</th>
+<th style="text-align: right;">규모</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single-view manipulation</td>
+<td style="text-align: right;">약 4.3M</td>
+</tr>
+<tr>
+<td>Multi-view (2–4 view 연결)</td>
+<td style="text-align: right;">약 1.6M</td>
+</tr>
+<tr>
+<td>Navigation · driving</td>
+<td style="text-align: right;">약 200K</td>
+</tr>
+<tr>
+<td>General video · image</td>
+<td style="text-align: right;">전체의 30%</td>
+</tr>
+<tr>
+<td><strong>EWK 전체</strong></td>
+<td style="text-align: right;"><strong>약 8.6M pair · 200M+ frames</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Embodied 데이터가 약 600만으로 전체의 70%이고 나머지 30%가 general video와 image다. 논문 Introduction에는 "8.6M embodied video-text pair"라는 표현도 나오지만 2장 본문 기준으로는 embodied 약 6M에 general data를 더한 전체가 8.6M이다.</p>
+<ul>
+<li>Embodiment 축 — 사람 손, 일곱 가지 robot arm 구성(single-arm gripper, dual-arm gripper, single/dual-arm dexterous hand, mobile dual-arm, half-humanoid, full humanoid), ego vehicle, 보행자·drone, navigation agent를 다룬다. RoboCoin, RoboMind, InternData-A1, GR00T 등에서 온 로봇을 합치면 20종이 넘는다.</li>
+<li>Action 축 — dataset별 motion primitive를 모아 500개 이상의 category로 정리하고 manipulation primitive, long-horizon composition, locomotion·navigation, dynamic·deformable interaction의 네 tier로 나눈다. AgiBot-World 하나만 해도 grasp, push, pour, fold, wipe, cut 등 84개 primitive를 정의한다.</li>
+</ul>
+<p>General data는 24 FPS로 맞추고 Qwen2.5-VL로 caption을 붙이되, 범용성을 위해 viewpoint 정보는 넣지 않는다.</p>
+<h3 id="24-domain">2.4 Domain별 데이터 소스<a class="headerlink" href="#24-domain" title="Permanent link">¶</a></h3>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/qwen-robotworld/03_ewk_inventory.png" data-desc-position="bottom"><img alt="EWK domain별 데이터 목록" src="../../assets/qwen-robotworld/03_ewk_inventory.png" width="760"></a>
+<br>
+<figcaption>Table 1</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>주요 dataset</th>
+<th>규모 · 특징</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Manipulation</td>
+<td>EgoHOD · EPIC-Kitchens(사람 손), Bridge V2 · DROID(single-arm), RoboMind · RoboCoin(cross-embodiment), AgiBot-World · Galaxea(long-horizon multi-view), Qwen-Aloha(내부), InternData-A1 · RoboTwin(simulation) 등</td>
+<td>사람 손부터 humanoid · dexterous hand까지</td>
+</tr>
+<tr>
+<td>B. Autonomous Driving</td>
+<td>Waymo E2E · NVIDIA PhysicalAI-AD · Bench2Drive(CARLA) · Sekai(보행자 · drone)</td>
+<td>1,744,405 clips · 2,405시간</td>
+</tr>
+<tr>
+<td>C. Indoor Navigation</td>
+<td>VLNVerse 방식으로 Isaac Sim에서 수집</td>
+<td>indoor scene 134곳 · episode 6,064개</td>
+</tr>
+<tr>
+<td>D. Human-to-Robot Transfer</td>
+<td>1인칭 양손 human video ↔ robot 영상 paired dataset</td>
+<td>robot arm 14종</td>
+</tr>
+</tbody>
+</table>
+<p>Manipulation 데이터는 사람 손이 보여 주는 dexterity의 상한에서 출발해 같은 intent가 여러 기계 morphology에 어떻게 mapping되는지를 robot 데이터로 익히도록 구성된다. 대부분 real-world 데이터이고 InternData-A1 같은 photorealistic simulation 데이터를 함께 넣어 VLA policy가 학습·평가되는 simulator와의 간극을 줄인다.</p>
+<p>주행 데이터는 trajectory를 공통 waypoint 형식으로 맞추고 ego maneuver가 바뀌는 시점을 기준으로 2–8초 clip으로 자른 뒤 caption을 붙인다. Navigation 데이터는 256×256, 10 FPS의 1인칭 RGB 영상과 자연어 지시의 쌍이며 평균 trajectory 길이는 약 8.2 m다.</p>
+<h3 id="25-human-to-robot-transfer">2.5 Human-to-robot transfer 데이터<a class="headerlink" href="#25-human-to-robot-transfer" title="Permanent link">¶</a></h3>
+<p>실제 로봇으로 데이터를 모으지 않고 cross-embodiment 대응 관계를 배우게 하려고 두 가지 source를 만든다.</p>
+<p>첫째는 사람 영상에서 로봇 영상을 만드는 paired H2R 데이터셋이다.</p>
+<pre class="mermaid"><code>flowchart LR
+    H["Egocentric bimanual&lt;br/&gt;human video"] --&gt; K["MANO&lt;br/&gt;3D hand keypoint"]
+    K --&gt; R["End-effector&lt;br/&gt;trajectory retargeting"]
+    H --&gt; I["Video inpainting&lt;br/&gt;(사람 손 제거)"]
+    R --&gt; J["MuJoCo IK&lt;br/&gt;14개 robot arm rendering"]
+    I --&gt; J</code></pre>
+<p>1인칭 양손 human video에서 MANO로 손의 3D keypoint를 추정하고 이를 로봇 end-effector 궤적으로 retargeting한다. 동시에 video inpainting으로 영상에서 손을 지우고 MuJoCo IK로 14개 robot arm을 그 자리에 rendering한다. Episode마다 원본 human video, 손을 지운 장면, 순수 simulation, robot overlay의 네 가지 video가 정렬되어 나온다. 저자들은 같은 장면에서 14개 embodiment를 다루기 때문에 editing 능력이 여러 로봇 형태로 일반화된다고 본다. 이 가운데 "손을 지운 장면"과 "robot rendering"이 3.5절 Scene2Robot의 condition 입력이 된다.</p>
+<p>둘째는 약 8만 episode의 photometric pair다. 단순한 renderer는 조명, 그림자, 반사를 표현하지 못해 실제 영상과 차이가 난다. 그래서 InternData-A1의 Isaac Sim 렌더링(조명·그림자 반영)을 MuJoCo 영상과 짝지었다. MuJoCo 쪽은 같은 dynamics parameter와 URDF를 쓰고 조명·그림자 없이 렌더링했다. Geometry와 시점은 같고 사실감만 다른 쌍이므로 단순 렌더링을 사실적인 영상으로 바꾸는 mapping을 배울 수 있다. Franka Emika Panda, AgileX Split Aloha, ARX Lift2, AgiBot Genie1 네 로봇을 쓴다.</p>
+<h3 id="26-data-processing-pipeline">2.6 Data processing pipeline<a class="headerlink" href="#26-data-processing-pipeline" title="Permanent link">¶</a></h3>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/qwen-robotworld/04_data_pipeline.png" data-desc-position="bottom"><img alt="4단계 데이터 처리 파이프라인" src="../../assets/qwen-robotworld/04_data_pipeline.png" width="880"></a>
+<br>
+<figcaption>Figure 2</figcaption>
+</figure>
+<p>이 pipeline은 출처마다 형식이 다른 raw data를 형식이 일관된 고품질 training sample로 바꾼다.</p>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>이름</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stage 1</td>
+<td>Video Quality Filtering</td>
+<td>유효성, motion 품질, 중복, 조명을 검사하고 FPS를 표준화</td>
+</tr>
+<tr>
+<td>Stage 2</td>
+<td>Video Preprocess</td>
+<td>source에 맞는 연산으로 균일한 구조의 clip을 만듦</td>
+</tr>
+<tr>
+<td>Stage 3</td>
+<td>Video Caption</td>
+<td>five-layer annotation으로 viewpoint를 명시한 caption 생성</td>
+</tr>
+<tr>
+<td>Stage 4</td>
+<td>Caption Quality Filtering</td>
+<td>caption을 검사하고, 미달이면 Stage 3에서 다시 만듦 (closed loop)</td>
+</tr>
+</tbody>
+</table>
+<p>Stage 1은 그림에 다섯 검사 항목이 적혀 있지만 본문은 이 단계를 Raw Data Collection으로 설명하고 세부 필터링 기준은 따로 밝히지 않는다.</p>
+<p>Stage 2에서는 다섯 가지 연산을 source에 따라 골라 쓴다.</p>
+<ul>
+<li>Sub-task splitting — 긴 episode를 시작·종료 state가 분명한 segment로 나눈다. 일정 길이로 기계적으로 자를 때 동작이 중간에 끊기는 문제를 막는다.</li>
+<li>Frame interpolation — frame rate가 낮은 영상의 중간 frame을 채워 연속 동작을 보존한다.</li>
+<li>Frame extraction — 2–8초짜리 짧은 task에서 approach, contact, manipulation, result 국면이 모두 담기도록 frame을 뽑는다.</li>
+<li>Main-view selection — 여러 camera 중 상호작용이 가장 잘 보이는 view 하나를 고른다.</li>
+<li>Multi-view concatenation — 동기화된 2–4개 view를 가로로 이어 붙인다. Architecture를 고치지 않고도 view 사이의 기하 일관성을 배우게 하려는 장치다.</li>
+</ul>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/qwen-robotworld/05_annotation_prompt.png" data-desc-position="bottom"><img alt="Stage 3에서 쓰는 annotation prompt template" src="../../assets/qwen-robotworld/05_annotation_prompt.png" width="760"></a>
+<br>
+<figcaption>Annotation prompt template</figcaption>
+</figure>
+<p>Stage 3에서는 annotation model에 video clip과 함께 <code>{{embodiment_type}}</code>, <code>{{viewpoint_type}}</code>을 변수로 넣고 2.2절의 analysis phase(Layer 1–3)와 generation phase(Layer 4–5)를 순서대로 작성하게 한다. 함께 주는 quality constraint는 네 가지다. 동작과 물체 상호작용만 쓸 것(operation focus), viewpoint 종류와 역할을 밝힐 것(viewpoint definition), 눈에 보이는 것만 쓸 것(objectivity), 모든 결과를 영상에서 확인할 수 있을 것(physical verifiability).</p>
+<p>Stage 4는 caption을 검사해 기준에 못 미치면 Stage 3으로 돌려보낸다.</p>
+<ol>
+<li>LLM judge 채점 — caption이 영상과 맞는지, 충분히 구체적인지, 명령으로 쓸 수 있는지, 시점 표현이 일관된지 본다.</li>
+<li>사람 검토 — 판정이 애매하거나 데이터가 적은 domain의 caption은 사람이 확인한다.</li>
+<li>전용 prompt로 재작성 — 야외 조명, 액체 붓기, humanoid 양손 협응처럼 특정 유형에서 계속 실패하면 그 유형에 맞춘 prompt를 새로 만들어 다시 annotation한다.</li>
+</ol>
+<p>기준을 통과할 때까지 이 과정을 반복한다.</p>
+<h2 id="3-model">3. Model<a class="headerlink" href="#3-model" title="Permanent link">¶</a></h2>
+<h3 id="31">3.1 전체 구조<a class="headerlink" href="#31" title="Permanent link">¶</a></h3>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/qwen-robotworld/06_architecture.png" data-desc-position="bottom"><img alt="Qwen-RobotWorld 전체 구조" src="../../assets/qwen-robotworld/06_architecture.png" width="760"></a>
+<br>
+<figcaption>Figure 3</figcaption>
+</figure>
+<p>모델은 world model 식의 세 요소에 하나씩 대응하는 세 구성 요소로 이루어진다.</p>
+<table>
+<thead>
+<tr>
+<th>구성 요소</th>
+<th>역할</th>
+<th>사양</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MLLM</td>
+<td>action encoder</td>
+<td>frozen Qwen2.5-VL 7B</td>
+</tr>
+<tr>
+<td>VAE</td>
+<td>state encoder/decoder</td>
+<td>Wan-VAE 127M (encoder 54M + decoder 73M)</td>
+</tr>
+<tr>
+<td>MMDiT</td>
+<td>transition function</td>
+<td>double-stream, 20B</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-double-stream-mmdit">3.2 Double-stream MMDiT<a class="headerlink" href="#32-double-stream-mmdit" title="Permanent link">¶</a></h3>
+<p>MMDiT는 transition function <span class="arithmatex">\(f\)</span>를 맡는다. 현재 state <span class="arithmatex">\(s_t\)</span>와 language action <span class="arithmatex">\(a_t\)</span>를 condition으로 받고, 생성할 미래 frame 자리를 noise로 채워 둔 뒤 denoising해서 다음 state의 latent를 얻는다. 이 latent를 VAE decoder가 영상으로 복원한다.</p>
+<pre class="mermaid"><code>flowchart LR
+    A["Language action a(t)&lt;br/&gt;Qwen2.5-VL feature"] --&gt; U["Understanding stream"]
+    S["현재 frame s(t) latent (t = 0)&lt;br/&gt;+ 미래 frame noisy latent"] --&gt; G["Generation stream"]
+    U --&gt; J["Joint attention&lt;br/&gt;× 60 blocks"]
+    G --&gt; J
+    J --&gt; O["다음 state s(t+1) latent&lt;br/&gt;→ VAE decoder"]</code></pre>
+<table>
+<thead>
+<tr>
+<th>구성</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Understanding stream</td>
+<td>action 담당. Qwen2.5-VL의 마지막 layer hidden state <span class="arithmatex">\(h=\phi(S)\)</span>를 학습 가능한 connector로 projection해 입력</td>
+</tr>
+<tr>
+<td>Generation stream</td>
+<td>state 담당. VAE latent 입력. 현재 frame은 timestep 0으로 고정(TI2V)하고, 생성할 미래 frame은 noisy latent로 둠</td>
+</tr>
+<tr>
+<td>Joint attention</td>
+<td>60개 block마다 두 stream이 서로를 참조. denoising 내내 action 정보와 영상 정보가 양방향으로 섞임</td>
+</tr>
+</tbody>
+</table>
+<p>논문에 따르면 모든 block에서 joint attention이 일어나므로 생성되는 frame이 현재 장면에서 이어지면서 instruction을 따르게 된다. 규모는 double-stream block 60개, attention head 24개(head dim 128), hidden size 3,072, patch 2×2이고, video token을 최대 48,360개까지 처리한다.</p>
+<h3 id="33-mllm-as-action-encoder">3.3 MLLM as action encoder<a class="headerlink" href="#33-mllm-as-action-encoder" title="Permanent link">¶</a></h3>
+<p>Action encoder로는 Qwen2.5-VL 7B를 고정해서 쓴다. 입력 텍스트 <span class="arithmatex">\(S\)</span>의 마지막 layer hidden state <span class="arithmatex">\(h=\phi(S)\)</span>를 action condition으로 사용한다. T5나 CLIP 같은 경량 text encoder 대신 MLLM을 쓴 이유로 논문은 두 가지를 든다.</p>
+<ul>
+<li>깊은 언어 이해 — 여러 조건이 얽힌 compositional instruction도 정확히 파싱해, 세밀한 state transition을 제어하는 condition signal로 바꾼다.</li>
+<li>내재된 world knowledge — MLLM이 이미 아는 지식이 물리적으로 타당한 transition의 범위를 암묵적으로 좁힌다. 논문이 드는 예는 로봇 팔이 link 길이가 고정되고 joint 제약이 있는 rigid body라는 지식이다.</li>
+</ul>
+<p>여기에 4.2절의 T2I co-training을 함께 쓰면, 따로 geometric prompt를 주지 않아도 frame 사이에서 물체가 변형되는 문제를 막을 수 있다고 한다. 논문은 이런 object deformation을 semantic grounding이 없는 모델에서 흔한 failure mode로 꼽는다.</p>
+<h3 id="34-asymmetric-3d-rope">3.4 Asymmetric 3D RoPE<a class="headerlink" href="#34-asymmetric-3d-rope" title="Permanent link">¶</a></h3>
+<p>Position encoding은 시간, 높이, 너비를 각각 독립적으로 인코딩하는 3D RoPE다. Head dimension 128을 균등하게 나누지 않는다.</p>
+<table>
+<thead>
+<tr>
+<th>축</th>
+<th style="text-align: center;">차원</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temporal</td>
+<td style="text-align: center;">16</td>
+<td>인접 frame끼리 상관이 강함</td>
+</tr>
+<tr>
+<td>Height · Width</td>
+<td style="text-align: center;">56 · 56</td>
+<td>물체 위치와 장면 배치의 다양성이 큼</td>
+</tr>
+</tbody>
+</table>
+<p>설정값은 <code>pe_axes_dim = [16, 56, 56]</code>이다. 여기에 Scalable RoPE를 적용해 inference 때 다양한 해상도와 길이로 생성할 수 있게 했다.</p>
+<h3 id="35-scene2robot">3.5 Scene2Robot<a class="headerlink" href="#35-scene2robot" title="Permanent link">¶</a></h3>
+<p>Scene2Robot은 사람이 시연한 영상을, 같은 장면에서 로봇이 그 작업을 하는 영상으로 바꾼다. 새 모델을 따로 만들지 않고 지금까지 본 backbone을 구조 그대로 쓰면서 입력을 넣는 방식만 바꾼다. 논문은 이 방식에 multi-segment conditioning이라는 이름을 붙였다.</p>
+<h4 id="first-frame-conditioning-ti2v-baseline">First-frame conditioning (TI2V baseline)<a class="headerlink" href="#first-frame-conditioning-ti2v-baseline" title="Permanent link">¶</a></h4>
+<p>출발점은 첫 frame과 텍스트로 video를 만드는 TI2V다.</p>
+<ol>
+<li>첫 frame의 VAE latent를 generation stream에 넣고 timestep을 0으로 두며, denoising loss에서는 뺀다.</li>
+<li>텍스트 instruction은 frozen Qwen2.5-VL을 거쳐 understanding stream으로 들어간다.</li>
+<li>모든 layer의 joint attention이 두 신호를 섞는다. 생성 token이 첫 frame(visual anchor)과 action 설명을 동시에 참조하므로, 첫 장면에서 이어지면서 command를 따르는 video가 만들어진다.</li>
+</ol>
+<h4 id="multi-segment">Multi-segment 확장<a class="headerlink" href="#multi-segment" title="Permanent link">¶</a></h4>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/qwen-robotworld/07_scene2robot.png" data-desc-position="bottom"><img alt="Scene2Robot의 multi-segment conditioning" src="../../assets/qwen-robotworld/07_scene2robot.png" width="760"></a>
+<br>
+<figcaption>Figure 4</figcaption>
+</figure>
+<p>논문은 human-to-robot transfer를 video editing 문제로 본다. 배경, 물체 배치, 조명 같은 장면 정보와 target 로봇의 움직임을 모두 참고해야 하기 때문이다. 그래서 condition을 첫 frame 한 장에서 영상 segment 두 개로 늘리고 생성할 segment와 시간 축으로 이어 붙여 하나의 sequence로 넣는다.</p>
+<table>
+<thead>
+<tr>
+<th>Segment (각 F frames)</th>
+<th>입력</th>
+<th>모델에 주는 정보</th>
+<th>학습</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Scene condition</td>
+<td>사람 손을 mask로 지운 원본 시연 영상</td>
+<td>appearance, spatial layout, object state</td>
+<td>t = 0, loss 제외</td>
+</tr>
+<tr>
+<td>2. Robot reference</td>
+<td>MuJoCo로 rendering한 robot 실행 영상</td>
+<td>target robot의 kinematic trajectory, morphology</td>
+<td>t = 0, loss 제외</td>
+</tr>
+<tr>
+<td>3. Generation</td>
+<td>noisy latent</td>
+<td>최종 photorealistic robot 실행 영상으로 denoising</td>
+<td>gradient update</td>
+</tr>
+</tbody>
+</table>
+<p>3D RoPE가 segment마다 다른 temporal index 범위를 주기 때문에 모델은 세 segment를 구분할 수 있다. 생성 token은 joint attention으로 장면(segment 1), 로봇 동작(segment 2), understanding stream의 action 의미에 동시에 attend하는데, 논문은 이를 tripartite conditioning이라고 부른다. 세 segment 모두 같은 VAE–MMDiT pipeline에서 처리된다.</p>
+<h2 id="4-training">4. Training<a class="headerlink" href="#4-training" title="Permanent link">¶</a></h2>
+<h3 id="41-general-expert-joint-training">4.1 General + Expert joint training<a class="headerlink" href="#41-general-expert-joint-training" title="Permanent link">¶</a></h3>
+<p>학습 방식은 논문 용어로 General + Expert joint training paradigm이다. 일반 장면 생성과 로봇 manipulation 예측을 하나의 자연어 interface로 묶어 둘 다 같은 conditional video generation task로 학습하고, 학습 내내 general data와 embodied data 양쪽에서 gradient를 받는다. Formulation이 같으므로 general world prior와 embodied action prior가 같은 backbone 안에서 서로를 보강하고 여러 시나리오와 task를 함께 학습해도 안정적이라고 저자들은 본다.</p>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>목표</th>
+<th>학습 방식</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pretraining</td>
+<td>폭넓은 general world 기반</td>
+<td>general data 중심, T2I · T2V · TI2V joint training</td>
+</tr>
+<tr>
+<td>SFT</td>
+<td>embodied 전문성 심화</td>
+<td>embodied data를 4 phase로 늘리고, 모든 batch에 general data 유지</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-pretraining">4.2 Pretraining<a class="headerlink" href="#42-pretraining" title="Permanent link">¶</a></h3>
+<p>Pretraining에서는 general data로 기본적인 world 지식을 익힌다.</p>
+<table>
+<thead>
+<tr>
+<th>Prior</th>
+<th>데이터</th>
+<th>모델이 배우는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General world</td>
+<td>자연 경관, 일상, 스포츠를 담은 video platform 14곳의 real-world sample 200M+</td>
+<td>object motion, 조명 변화, collision dynamics 같은 domain과 무관한 prior</td>
+</tr>
+<tr>
+<td>Human interaction</td>
+<td>Ego4D, EPIC-Kitchens 등 1인칭 손 조작 영상</td>
+<td>잡기, 도구 사용, 물체 조작의 action prior와 affordance</td>
+</tr>
+<tr>
+<td>Multi-view</td>
+<td>multi-camera 동기화 observation + 3D RoPE spatial encoding</td>
+<td>이후 multi-view 생성의 기반이 되는 초기 cross-view 기하 일관성</td>
+</tr>
+</tbody>
+</table>
+<p>논문은 사람 시연이 general과 embodied를 잇는 다리 역할을 하고 여기서 배운 것이 이후 로봇 조작으로 전이된다고 설명한다.</p>
+<p>Pretraining의 또 다른 축은 multi-task joint training이다. 하나의 backbone에서 T2I(text → image), T2V(text → video), TI2V(첫 frame + text → video)를 함께 학습한다. T2I는 general image에서 선명한 visual representation을 배우는 visual quality anchor 역할을 한다. 저자들에 따르면 여기서 익힌 물체 형태(morphology) 지식이 공유 backbone을 거쳐 video 생성으로 넘어가 video 속 물체가 변형되거나 identity가 바뀌는 문제를 막는다. Task 비율은 순수 T2I로 시작해 점차 세 task를 함께 학습하는 쪽으로 옮겨 간다.</p>
+<h3 id="43-sft-embodied">4.3 SFT — embodied 지식의 단계적 주입<a class="headerlink" href="#43-sft-embodied" title="Permanent link">¶</a></h3>
+<p>SFT에서는 embodied 데이터를 네 phase에 걸쳐 점점 늘린다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Phase</th>
+<th>늘리는 데이터</th>
+<th>목적</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>multi-embodiment robot + 사람 손 manipulation</td>
+<td>사람 손 데이터로 embodiment 간 공통점을, robot 데이터로 구체적인 실행 표현을 익힘</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>wrist-view, third-person view</td>
+<td>viewpoint 범위 확장</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>multi-view concatenated training</td>
+<td>여러 camera의 첫 frame을 이어 붙여 모든 view의 다음 frame을 동시에 생성. attention이 view 간 대응을 학습</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>고난도 task(pouring, folding, bimanual, multi-material) + long-horizon</td>
+<td>embodied 능력의 한계를 끌어올림</td>
+</tr>
+</tbody>
+</table>
+<p>데이터 비율은 embodied 70%, general 30%다. Embodied 안에서는 manipulation이 약 90%의 sampling weight를 받고 multi-view concatenation과 navigation·driving이 각각 약 5%를 받는다. General data가 모든 batch에 들어가므로 embodied 전문성과 general world modeling 능력이 trade-off 없이 함께 발전한다고 논문은 설명한다.</p>
+<h3 id="44-training-objective-infrastructure">4.4 Training objective와 infrastructure<a class="headerlink" href="#44-training-objective-infrastructure" title="Permanent link">¶</a></h3>
+<p>학습 objective는 flow matching이다. 입력 video는 VAE encoder로 latent로 바꾸고 noise는 standard normal 분포에서 뽑는다. 텍스트 입력은 Qwen2.5-VL이 guidance signal로 인코딩한다.</p>
+<table>
+<thead>
+<tr>
+<th>설정</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Timestep sampling</td>
+<td>log-normal 분포에서 뽑고, video 길이에 따라 분포를 조정 (adaptive shifting)</td>
+</tr>
+<tr>
+<td>TI2V 첫 frame</td>
+<td>첫 frame의 timestep을 0으로 고정해 생성이 주어진 첫 장면에 맞춰지게 함</td>
+</tr>
+</tbody>
+</table>
+<p>인프라는 Megatron-LM의 hybrid parallelism으로 학습했다. 일부 activation을 저장하지 않고 다시 계산하는 selective activation recomputation을 dual-stream block 일부에만 적용해 memory 사용량과 학습 속도의 균형을 맞췄다.</p>
+<h2 id="5-experiments">5. Experiments<a class="headerlink" href="#5-experiments" title="Permanent link">¶</a></h2>
+<h3 id="51">5.1 평가 설정<a class="headerlink" href="#51" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>평가 대상</th>
+<th>구성 · 방식</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EWMBench</td>
+<td>embodied world model의 장면 · 동작 · 의미</td>
+<td>7 task, 21 sample</td>
+</tr>
+<tr>
+<td>DreamGen Bench</td>
+<td>생성한 robot video의 instruction following · physics alignment</td>
+<td>GR1 로봇의 Env · Object · Behavior subset. IF는 Qwen2.5-VL이 평가</td>
+</tr>
+<tr>
+<td>PBench</td>
+<td>physical behavior 이해 + visual quality</td>
+<td>6 domain QA(Qwen2.5-VL 채점) + VBench 8개 지표, 두 점수의 평균</td>
+</tr>
+<tr>
+<td>WorldModelBench</td>
+<td>instruction following · common sense · physics adherence</td>
+<td>7 domain, 56 subdomain, 350 instance. 물리 위반 5유형</td>
+</tr>
+</tbody>
+</table>
+<p>비교 대상은 범용 video 생성 모델 다섯 개(Sora2, Veo3, Wan2.6, Kling, LTX-2)와 embodied world model 다섯 개(Cosmos, WoW, LVP, Vidar, GigaWorld)다. 아래 접힌 표에서 굵은 글씨는 열별 최고값이다.</p>
+<h3 id="52-ewmbench">5.2 EWMBench<a class="headerlink" href="#52-ewmbench" title="Permanent link">¶</a></h3>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/qwen-robotworld/08_ewmbench.png" data-desc-position="bottom"><img alt="EWMBench 결과" src="../../assets/qwen-robotworld/08_ewmbench.png" width="820"></a>
+<br>
+<figcaption>Table 2</figcaption>
+</figure>
+<p>EWMBench는 embodied world model 전용 benchmark로, 장면·동작·의미 세 측면을 본다.</p>
+<ul>
+<li>Scene — SceneC는 영상 내내 장면 배치와 시점이 유지되는지를 frame 간 feature 유사도로 본다.</li>
+<li>Motion — 생성 영상에서 뽑은 end-effector 궤적을 정답 궤적과 비교한다. HSD는 두 궤적 사이의 최대 공간 오차, nDTW는 궤적 모양과 시간 정렬, Dyn은 속도와 가속도 패턴의 유사도다. 거리 값은 역수로 바꿔 모두 높을수록 좋다.</li>
+<li>Semantics — Diversity는 생성 결과의 다양성, BLEU와 CLIP은 MLLM이 생성 영상을 보고 쓴 설명이 task instruction이나 정답 단계 설명과 얼마나 맞는지, Logics는 없는 물체를 조작하는 것 같은 상식 위반이 없는지를 본다.</li>
+</ul>
+<p>Qwen-RobotWorld는 Overall 4.60으로 종합 1위이며 2위 LVP(4.05)를 0.55 앞선다. 궤적 일치도를 보는 HSD는 0.566으로 LVP의 0.425보다 33% 높다. SceneC 0.914와 Logics 1.00도 가장 높다.</p>
+<details class="note">
+<summary>Table 2 전체 수치</summary>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Model</th>
+<th style="text-align: center;">SceneC</th>
+<th style="text-align: center;">HSD</th>
+<th style="text-align: center;">Dyn</th>
+<th style="text-align: center;">nDTW</th>
+<th style="text-align: center;">Diversity</th>
+<th style="text-align: center;">BLEU</th>
+<th style="text-align: center;">CLIP</th>
+<th style="text-align: center;">Logics</th>
+<th style="text-align: center;">Overall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">General</td>
+<td style="text-align: left;">Veo3</td>
+<td style="text-align: center;">0.8415</td>
+<td style="text-align: center;">0.2130</td>
+<td style="text-align: center;">0.1932</td>
+<td style="text-align: center;">0.1613</td>
+<td style="text-align: center;">0.0221</td>
+<td style="text-align: center;">0.2139</td>
+<td style="text-align: center;">0.8965</td>
+<td style="text-align: center;">0.9474</td>
+<td style="text-align: center;">3.49</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Wan2.6</td>
+<td style="text-align: center;">0.6712</td>
+<td style="text-align: center;">0.2034</td>
+<td style="text-align: center;">0.0900</td>
+<td style="text-align: center;">0.1715</td>
+<td style="text-align: center;">0.0502</td>
+<td style="text-align: center;">0.1616</td>
+<td style="text-align: center;">0.8743</td>
+<td style="text-align: center;"><strong>1.0000</strong></td>
+<td style="text-align: center;">3.22</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Kling26</td>
+<td style="text-align: center;">0.8211</td>
+<td style="text-align: center;">0.3272</td>
+<td style="text-align: center;">0.1822</td>
+<td style="text-align: center;">0.3423</td>
+<td style="text-align: center;">0.0173</td>
+<td style="text-align: center;"><strong>0.2591</strong></td>
+<td style="text-align: center;">0.9014</td>
+<td style="text-align: center;"><strong>1.0000</strong></td>
+<td style="text-align: center;">3.85</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">LTX-2</td>
+<td style="text-align: center;">0.7850</td>
+<td style="text-align: center;">0.2076</td>
+<td style="text-align: center;">0.1283</td>
+<td style="text-align: center;">0.2443</td>
+<td style="text-align: center;">0.0120</td>
+<td style="text-align: center;">0.1425</td>
+<td style="text-align: center;">0.8869</td>
+<td style="text-align: center;">0.5000</td>
+<td style="text-align: center;">3.01</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Sora2</td>
+<td style="text-align: center;">0.8526</td>
+<td style="text-align: center;">0.2807</td>
+<td style="text-align: center;"><strong>0.3494</strong></td>
+<td style="text-align: center;">0.2754</td>
+<td style="text-align: center;">0.0314</td>
+<td style="text-align: center;">0.2466</td>
+<td style="text-align: center;"><strong>0.9100</strong></td>
+<td style="text-align: center;">0.9474</td>
+<td style="text-align: center;">3.89</td>
+</tr>
+<tr>
+<td style="text-align: left;">Embodied</td>
+<td style="text-align: left;">Cosmos</td>
+<td style="text-align: center;">0.7963</td>
+<td style="text-align: center;">0.2500</td>
+<td style="text-align: center;">0.2052</td>
+<td style="text-align: center;">0.2533</td>
+<td style="text-align: center;"><strong>0.0803</strong></td>
+<td style="text-align: center;">0.1230</td>
+<td style="text-align: center;">0.8458</td>
+<td style="text-align: center;">0.7333</td>
+<td style="text-align: center;">3.29</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">GigaWorld</td>
+<td style="text-align: center;">0.8707</td>
+<td style="text-align: center;">0.3050</td>
+<td style="text-align: center;">0.0849</td>
+<td style="text-align: center;">0.2783</td>
+<td style="text-align: center;">0.0278</td>
+<td style="text-align: center;">0.2048</td>
+<td style="text-align: center;">0.8873</td>
+<td style="text-align: center;">0.9000</td>
+<td style="text-align: center;">3.56</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">LVP</td>
+<td style="text-align: center;">0.8795</td>
+<td style="text-align: center;">0.4248</td>
+<td style="text-align: center;">0.0433</td>
+<td style="text-align: center;">0.6226</td>
+<td style="text-align: center;">0.0093</td>
+<td style="text-align: center;">0.2179</td>
+<td style="text-align: center;">0.8995</td>
+<td style="text-align: center;">0.9524</td>
+<td style="text-align: center;">4.05</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Vidar</td>
+<td style="text-align: center;">0.7341</td>
+<td style="text-align: center;">0.1877</td>
+<td style="text-align: center;">0.1520</td>
+<td style="text-align: center;">0.1769</td>
+<td style="text-align: center;">0.0653</td>
+<td style="text-align: center;">0.1607</td>
+<td style="text-align: center;">0.8821</td>
+<td style="text-align: center;">0.9411</td>
+<td style="text-align: center;">3.30</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">WoW</td>
+<td style="text-align: center;">0.8866</td>
+<td style="text-align: center;">0.2494</td>
+<td style="text-align: center;">0.0529</td>
+<td style="text-align: center;">0.2566</td>
+<td style="text-align: center;">0.0266</td>
+<td style="text-align: center;">0.1932</td>
+<td style="text-align: center;">0.9001</td>
+<td style="text-align: center;">0.9524</td>
+<td style="text-align: center;">3.52</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Qwen-RobotWorld</td>
+<td style="text-align: center;"><strong>0.9142</strong></td>
+<td style="text-align: center;"><strong>0.5660</strong></td>
+<td style="text-align: center;">0.3429</td>
+<td style="text-align: center;"><strong>0.6708</strong></td>
+<td style="text-align: center;">0.0114</td>
+<td style="text-align: center;">0.2079</td>
+<td style="text-align: center;">0.8834</td>
+<td style="text-align: center;"><strong>1.0000</strong></td>
+<td style="text-align: center;"><strong>4.60</strong></td>
+</tr>
+</tbody>
+</table>
+</details>
+<h3 id="53-dreamgen-bench">5.3 DreamGen Bench<a class="headerlink" href="#53-dreamgen-bench" title="Permanent link">¶</a></h3>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/qwen-robotworld/09_dreamgen_bench.png" data-desc-position="bottom"><img alt="DreamGen Bench 결과" src="../../assets/qwen-robotworld/09_dreamgen_bench.png" width="620"></a>
+<br>
+<figcaption>Table 3</figcaption>
+</figure>
+<p>DreamGen Bench는 GR1 로봇의 environment, object, behavior generalization 세 subset에서 instruction following(IF)과 physics alignment(PA)를 측정한다.</p>
+<p>Total 4.952로 종합 1위이고 LVP가 4.758, WoW가 4.728로 뒤를 잇는다. Object subset의 IF는 0.878로 가장 높다. 논문은 이를 object 단위의 compositional generalization이 뛰어난 결과로 본다. PA는 세 subset에서 0.78–0.84로 고르다. Behavior subset의 IF는 0.832로 LVP(0.889), GigaWorld(0.884)보다 낮은데, 저자들은 long-horizon behavior generalization을 앞으로 개선할 방향으로 꼽는다.</p>
+<details class="note">
+<summary>Table 3 전체 수치</summary>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Model</th>
+<th style="text-align: center;">Env PA</th>
+<th style="text-align: center;">Env IF</th>
+<th style="text-align: center;">Object PA</th>
+<th style="text-align: center;">Object IF</th>
+<th style="text-align: center;">Behavior PA</th>
+<th style="text-align: center;">Behavior IF</th>
+<th style="text-align: center;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Cosmos-sft</td>
+<td style="text-align: center;">0.709</td>
+<td style="text-align: center;">0.655</td>
+<td style="text-align: center;">0.775</td>
+<td style="text-align: center;">0.720</td>
+<td style="text-align: center;">0.649</td>
+<td style="text-align: center;">0.621</td>
+<td style="text-align: center;">4.129</td>
+</tr>
+<tr>
+<td style="text-align: left;">LVP</td>
+<td style="text-align: center;">0.810</td>
+<td style="text-align: center;">0.772</td>
+<td style="text-align: center;">0.745</td>
+<td style="text-align: center;">0.829</td>
+<td style="text-align: center;">0.713</td>
+<td style="text-align: center;"><strong>0.889</strong></td>
+<td style="text-align: center;">4.758</td>
+</tr>
+<tr>
+<td style="text-align: left;">Vidar</td>
+<td style="text-align: center;">0.445</td>
+<td style="text-align: center;">0.647</td>
+<td style="text-align: center;">0.478</td>
+<td style="text-align: center;">0.726</td>
+<td style="text-align: center;">0.394</td>
+<td style="text-align: center;">0.651</td>
+<td style="text-align: center;">3.341</td>
+</tr>
+<tr>
+<td style="text-align: left;">GigaWorld</td>
+<td style="text-align: center;">0.621</td>
+<td style="text-align: center;"><strong>0.933</strong></td>
+<td style="text-align: center;">0.500</td>
+<td style="text-align: center;">0.852</td>
+<td style="text-align: center;">0.426</td>
+<td style="text-align: center;">0.884</td>
+<td style="text-align: center;">4.216</td>
+</tr>
+<tr>
+<td style="text-align: left;">WoW</td>
+<td style="text-align: center;">0.793</td>
+<td style="text-align: center;">0.826</td>
+<td style="text-align: center;">0.755</td>
+<td style="text-align: center;">0.849</td>
+<td style="text-align: center;"><strong>0.809</strong></td>
+<td style="text-align: center;">0.696</td>
+<td style="text-align: center;">4.728</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen-RobotWorld</td>
+<td style="text-align: center;"><strong>0.828</strong></td>
+<td style="text-align: center;">0.793</td>
+<td style="text-align: center;"><strong>0.840</strong></td>
+<td style="text-align: center;"><strong>0.878</strong></td>
+<td style="text-align: center;">0.781</td>
+<td style="text-align: center;">0.832</td>
+<td style="text-align: center;"><strong>4.952</strong></td>
+</tr>
+</tbody>
+</table>
+</details>
+<h3 id="54-pbench">5.4 PBench<a class="headerlink" href="#54-pbench" title="Permanent link">¶</a></h3>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/qwen-robotworld/10_pbench.png" data-desc-position="bottom"><img alt="PBench 결과" src="../../assets/qwen-robotworld/10_pbench.png" width="820"></a>
+<br>
+<figcaption>Table 4</figcaption>
+</figure>
+<p>PBench는 물리 현상 이해와 영상 품질을 함께 본다. Domain score는 자율주행, 로봇, 산업, 물리, 사람, 상식 여섯 domain의 QA를 Qwen2.5-VL이 채점하고 quality score는 VBench의 여덟 개 지표로 구한다. Overall은 두 점수의 평균이다.</p>
+<table>
+<thead>
+<tr>
+<th>지표</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I2V-Bg, I2V-S</td>
+<td>입력 이미지의 배경과 주체가 영상에서 유지되는지</td>
+</tr>
+<tr>
+<td>Aes, Img</td>
+<td>미적 품질, 노이즈나 흐림 같은 화질</td>
+</tr>
+<tr>
+<td>Bg-Con, Sub-Con</td>
+<td>frame 사이 배경과 주체의 일관성</td>
+</tr>
+<tr>
+<td>Mot</td>
+<td>움직임의 부드러움</td>
+</tr>
+<tr>
+<td>O-Con</td>
+<td>영상과 텍스트의 전반적인 일치도</td>
+</tr>
+</tbody>
+</table>
+<p>Overall 0.804는 open-source 모델 중 가장 높다. Domain score 0.857은 closed-source를 포함해 3위, Motion smoothness 0.990은 open-source 중 2위다. 반면 aesthetic 0.455와 imaging 0.649는 상대적으로 낮다. 저자들은 embodied task용으로 범용 모델보다 낮은 해상도로 출력하기 때문이라고 설명하며 이 해상도로도 downstream robot control에는 충분하다고 밝힌다.</p>
+<details class="note">
+<summary>Table 4 전체 수치</summary>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Model</th>
+<th style="text-align: center;">I2V-Bg</th>
+<th style="text-align: center;">I2V-S</th>
+<th style="text-align: center;">Aes</th>
+<th style="text-align: center;">Img</th>
+<th style="text-align: center;">Bg-Con</th>
+<th style="text-align: center;">Mot</th>
+<th style="text-align: center;">Sub-Con</th>
+<th style="text-align: center;">O-Con</th>
+<th style="text-align: center;">Quality</th>
+<th style="text-align: center;">Domain</th>
+<th style="text-align: center;">Overall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">General</td>
+<td style="text-align: left;">Veo3</td>
+<td style="text-align: center;">0.975</td>
+<td style="text-align: center;">0.980</td>
+<td style="text-align: center;"><strong>0.526</strong></td>
+<td style="text-align: center;">0.698</td>
+<td style="text-align: center;">0.938</td>
+<td style="text-align: center;"><strong>0.994</strong></td>
+<td style="text-align: center;">0.927</td>
+<td style="text-align: center;">0.128</td>
+<td style="text-align: center;">0.771</td>
+<td style="text-align: center;"><strong>0.882</strong></td>
+<td style="text-align: center;"><strong>0.827</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Wan2.6</td>
+<td style="text-align: center;">0.856</td>
+<td style="text-align: center;">0.843</td>
+<td style="text-align: center;">0.514</td>
+<td style="text-align: center;"><strong>0.719</strong></td>
+<td style="text-align: center;">0.906</td>
+<td style="text-align: center;">0.978</td>
+<td style="text-align: center;">0.843</td>
+<td style="text-align: center;">0.136</td>
+<td style="text-align: center;">0.724</td>
+<td style="text-align: center;">0.832</td>
+<td style="text-align: center;">0.778</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Sora2</td>
+<td style="text-align: center;">0.981</td>
+<td style="text-align: center;">0.973</td>
+<td style="text-align: center;">0.487</td>
+<td style="text-align: center;">0.672</td>
+<td style="text-align: center;"><strong>0.961</strong></td>
+<td style="text-align: center;"><strong>0.994</strong></td>
+<td style="text-align: center;">0.954</td>
+<td style="text-align: center;">0.129</td>
+<td style="text-align: center;">0.769</td>
+<td style="text-align: center;">0.841</td>
+<td style="text-align: center;">0.805</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Kling26</td>
+<td style="text-align: center;"><strong>0.982</strong></td>
+<td style="text-align: center;">0.979</td>
+<td style="text-align: center;">0.521</td>
+<td style="text-align: center;">0.699</td>
+<td style="text-align: center;">0.920</td>
+<td style="text-align: center;">0.990</td>
+<td style="text-align: center;">0.927</td>
+<td style="text-align: center;">0.124</td>
+<td style="text-align: center;">0.768</td>
+<td style="text-align: center;">0.874</td>
+<td style="text-align: center;">0.821</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">LTX-2</td>
+<td style="text-align: center;">0.948</td>
+<td style="text-align: center;">0.955</td>
+<td style="text-align: center;">0.506</td>
+<td style="text-align: center;">0.622</td>
+<td style="text-align: center;">0.932</td>
+<td style="text-align: center;">0.986</td>
+<td style="text-align: center;">0.904</td>
+<td style="text-align: center;">0.118</td>
+<td style="text-align: center;">0.746</td>
+<td style="text-align: center;">0.845</td>
+<td style="text-align: center;">0.796</td>
+</tr>
+<tr>
+<td style="text-align: left;">Embodied</td>
+<td style="text-align: left;">Cosmos</td>
+<td style="text-align: center;">0.974</td>
+<td style="text-align: center;">0.973</td>
+<td style="text-align: center;">0.470</td>
+<td style="text-align: center;">0.663</td>
+<td style="text-align: center;">0.940</td>
+<td style="text-align: center;">0.989</td>
+<td style="text-align: center;">0.931</td>
+<td style="text-align: center;"><strong>0.160</strong></td>
+<td style="text-align: center;">0.763</td>
+<td style="text-align: center;">0.840</td>
+<td style="text-align: center;">0.802</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">LVP</td>
+<td style="text-align: center;">0.979</td>
+<td style="text-align: center;"><strong>0.981</strong></td>
+<td style="text-align: center;">0.515</td>
+<td style="text-align: center;">0.679</td>
+<td style="text-align: center;">0.954</td>
+<td style="text-align: center;">0.991</td>
+<td style="text-align: center;"><strong>0.962</strong></td>
+<td style="text-align: center;">0.116</td>
+<td style="text-align: center;"><strong>0.772</strong></td>
+<td style="text-align: center;">0.812</td>
+<td style="text-align: center;">0.792</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">GigaWorld</td>
+<td style="text-align: center;">0.957</td>
+<td style="text-align: center;">0.944</td>
+<td style="text-align: center;">0.495</td>
+<td style="text-align: center;">0.641</td>
+<td style="text-align: center;">0.925</td>
+<td style="text-align: center;">0.984</td>
+<td style="text-align: center;">0.892</td>
+<td style="text-align: center;">0.128</td>
+<td style="text-align: center;">0.746</td>
+<td style="text-align: center;">0.841</td>
+<td style="text-align: center;">0.794</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Vidar</td>
+<td style="text-align: center;">0.935</td>
+<td style="text-align: center;">0.922</td>
+<td style="text-align: center;">0.501</td>
+<td style="text-align: center;">0.573</td>
+<td style="text-align: center;">0.912</td>
+<td style="text-align: center;">0.982</td>
+<td style="text-align: center;">0.863</td>
+<td style="text-align: center;">0.120</td>
+<td style="text-align: center;">0.726</td>
+<td style="text-align: center;">0.810</td>
+<td style="text-align: center;">0.768</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">WoW</td>
+<td style="text-align: center;">0.967</td>
+<td style="text-align: center;">0.957</td>
+<td style="text-align: center;">0.517</td>
+<td style="text-align: center;">0.689</td>
+<td style="text-align: center;">0.941</td>
+<td style="text-align: center;">0.980</td>
+<td style="text-align: center;">0.929</td>
+<td style="text-align: center;">0.111</td>
+<td style="text-align: center;">0.761</td>
+<td style="text-align: center;">0.786</td>
+<td style="text-align: center;">0.774</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Qwen-RobotWorld</td>
+<td style="text-align: center;">0.956</td>
+<td style="text-align: center;">0.943</td>
+<td style="text-align: center;">0.455</td>
+<td style="text-align: center;">0.649</td>
+<td style="text-align: center;">0.956</td>
+<td style="text-align: center;">0.990</td>
+<td style="text-align: center;">0.933</td>
+<td style="text-align: center;">0.124</td>
+<td style="text-align: center;">0.751</td>
+<td style="text-align: center;">0.857</td>
+<td style="text-align: center;">0.804</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h3 id="55-worldmodelbench">5.5 WorldModelBench<a class="headerlink" href="#55-worldmodelbench" title="Permanent link">¶</a></h3>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/qwen-robotworld/11_worldmodelbench.png" data-desc-position="bottom"><img alt="WorldModelBench 결과" src="../../assets/qwen-robotworld/11_worldmodelbench.png" width="820"></a>
+<br>
+<figcaption>Table 5</figcaption>
+</figure>
+<p>WorldModelBench는 instruction following(0–3점), 상식(frame 품질과 시간적 품질), 물리 법칙 준수(뉴턴 법칙, 질량 보존, 유체, 관통, 중력의 다섯 가지 위반 유형)를 본다.</p>
+<p>Total 8.99는 open-source 중 1위이고 전체로는 closed-source인 Wan2.6(9.27)과 Veo3(9.25) 다음인 3위다. 물리 항목에서는 Newton, Mass, Fluid, Gravity 네 가지에서 1.00을 받았고 Penetration은 0.94다. Physics Overall 4.94는 Kling26(5.00) 다음이다. Instruction following은 3점 만점에 2.33이다. 논문에 따르면 상식 점수 차이는 낮은 출력 해상도 때문이다.</p>
+<details class="note">
+<summary>Table 5 전체 수치</summary>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Model</th>
+<th style="text-align: center;">Instr. (0–3)</th>
+<th style="text-align: center;">CS Frame</th>
+<th style="text-align: center;">CS Temp</th>
+<th style="text-align: center;">CS Overall</th>
+<th style="text-align: center;">Newton</th>
+<th style="text-align: center;">Mass</th>
+<th style="text-align: center;">Fluid</th>
+<th style="text-align: center;">Penetr.</th>
+<th style="text-align: center;">Grav.</th>
+<th style="text-align: center;">Phys. Overall</th>
+<th style="text-align: center;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">General</td>
+<td style="text-align: left;">Veo3</td>
+<td style="text-align: center;"><strong>2.52</strong></td>
+<td style="text-align: center;">0.98</td>
+<td style="text-align: center;">0.95</td>
+<td style="text-align: center;">1.93</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">0.89</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">0.91</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">4.80</td>
+<td style="text-align: center;">9.25</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Wan2.6</td>
+<td style="text-align: center;">2.50</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">0.95</td>
+<td style="text-align: center;">1.94</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">0.89</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">0.94</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">4.83</td>
+<td style="text-align: center;"><strong>9.27</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Sora2</td>
+<td style="text-align: center;">2.21</td>
+<td style="text-align: center;">0.96</td>
+<td style="text-align: center;">0.93</td>
+<td style="text-align: center;">1.88</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">0.91</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">0.95</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">4.84</td>
+<td style="text-align: center;">8.93</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Kling26</td>
+<td style="text-align: center;">1.59</td>
+<td style="text-align: center;">0.97</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;"><strong>1.97</strong></td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;"><strong>5.00</strong></td>
+<td style="text-align: center;">8.55</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">LTX-2</td>
+<td style="text-align: center;">1.97</td>
+<td style="text-align: center;">0.69</td>
+<td style="text-align: center;">0.62</td>
+<td style="text-align: center;">1.32</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">0.60</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">0.73</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">4.32</td>
+<td style="text-align: center;">7.61</td>
+</tr>
+<tr>
+<td style="text-align: left;">Embodied</td>
+<td style="text-align: left;">Cosmos</td>
+<td style="text-align: center;">2.14</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">0.94</td>
+<td style="text-align: center;">1.94</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">0.92</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">0.94</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">4.86</td>
+<td style="text-align: center;">8.94</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">LVP</td>
+<td style="text-align: center;">2.01</td>
+<td style="text-align: center;">0.89</td>
+<td style="text-align: center;">0.91</td>
+<td style="text-align: center;">1.80</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">0.93</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">0.95</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">4.87</td>
+<td style="text-align: center;">8.67</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">GigaWorld</td>
+<td style="text-align: center;">2.13</td>
+<td style="text-align: center;">0.59</td>
+<td style="text-align: center;">0.46</td>
+<td style="text-align: center;">1.05</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">0.48</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">0.69</td>
+<td style="text-align: center;">0.98</td>
+<td style="text-align: center;">4.13</td>
+<td style="text-align: center;">7.31</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Vidar</td>
+<td style="text-align: center;">1.62</td>
+<td style="text-align: center;">0.54</td>
+<td style="text-align: center;">0.45</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">0.56</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">0.85</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">4.40</td>
+<td style="text-align: center;">7.01</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">WoW</td>
+<td style="text-align: center;">2.05</td>
+<td style="text-align: center;">0.76</td>
+<td style="text-align: center;">0.65</td>
+<td style="text-align: center;">1.41</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">0.65</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">0.81</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">4.45</td>
+<td style="text-align: center;">7.91</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Qwen-RobotWorld</td>
+<td style="text-align: center;">2.33</td>
+<td style="text-align: center;">0.87</td>
+<td style="text-align: center;">0.85</td>
+<td style="text-align: center;">1.72</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">0.94</td>
+<td style="text-align: center;"><strong>1.00</strong></td>
+<td style="text-align: center;">4.94</td>
+<td style="text-align: center;">8.99</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h3 id="56-1-language-grounding">5.6 정성 분석 ① Language grounding<a class="headerlink" href="#56-1-language-grounding" title="Permanent link">¶</a></h3>
+<p>여기서부터는 정성 분석이다. 그림에 나온 생성 결과의 영상 버전은 <a href="https://qwen.ai/blog?id=qwen-robotworld">Qwen 블로그</a>에서 볼 수 있다.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/qwen-robotworld/12_language_grounding.png" data-desc-position="bottom"><img alt="contrastive instruction과 complex instruction 생성 결과" src="../../assets/qwen-robotworld/12_language_grounding.png" width="760"></a>
+<br>
+<figcaption>Figure 5</figcaption>
+</figure>
+<p>(a) Contrastive instruction following은 같은 첫 장면에서 instruction의 keyword 하나만 바꾼 쌍이다. 생성된 동작이 바뀐 keyword에 맞게 달라진다.</p>
+<table>
+<thead>
+<tr>
+<th>바뀐 요소</th>
+<th>왼쪽</th>
+<th>오른쪽</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>대상 object</td>
+<td>Pick up the <strong>red strawberry</strong> from the table.</td>
+<td>Pick up the <strong>yellow potato</strong> from the table.</td>
+</tr>
+<tr>
+<td>목적지</td>
+<td>… place it on the <strong>wooden tray</strong>.</td>
+<td>… place it on the <strong>white paper</strong>.</td>
+</tr>
+<tr>
+<td>Action 종류</td>
+<td>Take the glue stick and <strong>hand it to the person</strong>.</td>
+<td>Take the glue stick and <strong>put it in the penholder</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p>(b) Complex instruction following은 여러 단계가 서로 의존하는 instruction이다. 루빅스 큐브 두 개를 차례로 잡아 트레이 위에 2층으로 쌓는 task와, 빨간 파프리카와 노란 파프리카를 차례로 집어 카메라 기준 왼쪽부터 오른쪽으로 놓는 task를 보여 준다. 논문은 이런 instruction을 별도 sub-task prompt 없이 시간적으로 일관된 실행으로 분해한다고 보고한다.</p>
+<h3 id="57-2-embodiment-task-viewpoint">5.7 정성 분석 ② Embodiment · task · viewpoint 일반화<a class="headerlink" href="#57-2-embodiment-task-viewpoint" title="Permanent link">¶</a></h3>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/qwen-robotworld/13_generalization.png" data-desc-position="bottom"><img alt="cross-embodiment, cross-task, multi-view 생성 결과" src="../../assets/qwen-robotworld/13_generalization.png" width="820"></a>
+<br>
+<figcaption>Figure 6</figcaption>
+</figure>
+<ul>
+<li>(A) Cross-embodiment — single-arm gripper, dual-arm, humanoid, dexterous hand 네 형태에 같은 instruction("Pick up the object and place it in the container")을 준다. 논문은 embodiment별 조정 없이 서로 다른 형태의 로봇을 움직인다는 점을 자연어가 범용 action interface라는 근거로 든다.</li>
+<li>(B) Cross-task × environment — 주방에서 그릇을 싱크대로 옮기기, 거실에서 천 접고 정리하기, 테이블에서 사람–로봇 handover다. Task마다 그에 맞는 접촉 dynamics가 나타난다고 논문은 설명한다.</li>
+<li>(C) Multi-view consistency — main, wrist-left, wrist-right 세 camera를 동시에 생성한 결과다. 시점이 달라도 물체와 궤적이 서로 맞게 유지된다.</li>
+</ul>
+<p>본문과 캡션에는 (B)에 과일 pick-and-place를 포함한 네 task가 있고 (C)가 (B) 첫 row와 같은 episode라고 적혀 있지만 공개된 PDF의 그림에는 세 row만 있고 (C)의 슈퍼마켓 장면도 (B)와 다르다. 위 설명은 그림을 기준으로 했다.</p>
+<h3 id="58-zero-shot-robustness">5.8 Zero-shot robustness<a class="headerlink" href="#58-zero-shot-robustness" title="Permanent link">¶</a></h3>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/qwen-robotworld/14_zeroshot_comparison.png" data-desc-position="bottom"><img alt="LVP, Cosmos2.5-14B와의 zero-shot 비교" src="../../assets/qwen-robotworld/14_zeroshot_comparison.png" width="720"></a>
+<br>
+<figcaption>Figure 7</figcaption>
+</figure>
+<p>종합 점수에는 instruction 불일치, view 간 불일치, 일반적인 화질 저하라는 서로 다른 실패 원인이 섞일 수 있다. 이를 나눠 보려고 Unitree G1 로봇의 네 task에서 LVP, Cosmos2.5-14B와 같은 첫 frame, prompt, camera 배치로 나란히 생성했다. 논문은 Qwen-RobotWorld가 language에 맞는 실행과 multi-view 일관성을 유지했다고 보고한다. LVP는 task를 끝까지 수행하지 못하는 경우가 많았고 Cosmos2.5-14B는 task가 복잡할수록 instruction과 결과가 어긋나는 경향이 있었다.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/qwen-robotworld/15_robotwin_if.png" data-desc-position="bottom"><img alt="RoboTwin-IF zero-shot 생성 사례" src="../../assets/qwen-robotworld/15_robotwin_if.png" width="720"></a>
+<br>
+<figcaption>Figure 8</figcaption>
+</figure>
+<p>RoboTwin-IF는 RoboTwin simulator 위에 새로 만든 복잡한 task로 구성한 instruction-following benchmark다. 학습에는 open-source RoboTwin 데이터를 소량만 넣었다. 논문에 따르면 여기서도 zero-shot으로 instruction을 따르고 multi-view 일관성을 안정적으로 유지했다. Figure 8은 task마다 첫 frame과 마지막 frame을 포함해 균일하게 뽑은 10개 frame이다. 본문은 RoboTwin-IF의 정량 결과를 언급하지만 보고서에 수치 표는 없다.</p>
+<h3 id="59-cross-domain-generalization">5.9 Cross-domain generalization<a class="headerlink" href="#59-cross-domain-generalization" title="Permanent link">¶</a></h3>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/qwen-robotworld/16_human_to_robot.png" data-desc-position="bottom"><img alt="여덟 종류 로봇에 대한 human-to-robot transfer" src="../../assets/qwen-robotworld/16_human_to_robot.png" width="820"></a>
+<br>
+<figcaption>Figure 9</figcaption>
+</figure>
+<p>Human-to-robot transfer에서 각 row의 왼쪽은 사람 시연, 오른쪽은 Scene2Robot으로 합성한 로봇 실행이다. ARX-L5, Kinova Gen3, PIPER, xArm7, Franka Panda, Sawyer, KUKA iiwa, Kinova Jaco 여덟 종류를 보여 준다. Task 의도는 유지하면서 로봇별 기구학 제약에 맞게 동작이 조정된다.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/qwen-robotworld/17_mobility.png" data-desc-position="bottom"><img alt="자율주행과 실내 navigation 생성 결과" src="../../assets/qwen-robotworld/17_mobility.png" width="820"></a>
+<br>
+<figcaption>Figure 10</figcaption>
+</figure>
+<p>Mobility 생성에서 왼쪽은 자율주행(Bench2Drive, NVIDIA PhysicalAI-AD, Sekai, Waymo), 오른쪽은 VLNVerse 기반 1인칭 실내 navigation이다. 논문은 이 결과들로부터 학습한 transition model이 특정 embodiment나 시나리오를 넘어 일반화된다고 결론짓는다.</p>
+<h2 id="6">6. 결론<a class="headerlink" href="#6" title="Permanent link">¶</a></h2>
+<p>논문은 Qwen-RobotWorld를 language-conditioned world model로 정리한다. 자연어를 공통 action interface로 삼아 manipulation, 자율주행, 실내 navigation, human-to-robot transfer를 하나로 묶은 모델이다. 구성은 MLLM action encoding을 쓰는 double-stream MMDiT, 여러 embodiment의 action을 자연어로 정렬한 EWK 데이터, general prior 위에 embodied 전문성을 쌓는 단계적 curriculum의 세 축이다. 저자들은 하나의 backbone을 synthetic data 생성, policy 평가, action planning에 맞게 adaptation할 수 있다고 하며, 이 연구가 downstream robot learning과 control에 실제로 쓸 수 있는 embodied world model의 토대가 되기를 기대한다고 밝힌다.</p>
+<h2 id="7">7. 마무리<a class="headerlink" href="#7" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>구성</th>
+<th>역할</th>
+<th>핵심 설계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EWK 데이터</td>
+<td>이질적인 action을 자연어로 통일</td>
+<td>20+ embodiment, 500+ action category, 8.6M pair(embodied 70% / general 30%), five-layer annotation, closed-loop caption filtering</td>
+</tr>
+<tr>
+<td>MLLM</td>
+<td>action encoder</td>
+<td>frozen Qwen2.5-VL 7B, 마지막 layer hidden state</td>
+</tr>
+<tr>
+<td>VAE</td>
+<td>state encoder/decoder</td>
+<td>Wan-VAE 127M</td>
+</tr>
+<tr>
+<td>MMDiT</td>
+<td>transition function</td>
+<td>20B, double-stream block 60개, 모든 block에서 joint attention, asymmetric 3D RoPE [16, 56, 56]</td>
+</tr>
+<tr>
+<td>Scene2Robot</td>
+<td>사람 시연 → 로봇 실행 영상</td>
+<td>scene + robot reference + generation의 3 segment, condition은 t = 0이고 loss에서 제외</td>
+</tr>
+<tr>
+<td>Training</td>
+<td>general prior → embodied 전문성</td>
+<td>pretraining(T2I · T2V · TI2V) → 4-phase SFT, 모든 batch에 general data, flow matching</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">EWMBench</th>
+<th style="text-align: center;">DreamGen Bench</th>
+<th style="text-align: center;">WorldModelBench</th>
+<th style="text-align: center;">PBench</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">4.60 · 1위</td>
+<td style="text-align: center;">4.952 · 1위</td>
+<td style="text-align: center;">8.99 · open-source 1위</td>
+<td style="text-align: center;">0.804 · open-source 1위</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_1">참고문헌<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2606.17030">Qwen-RobotWorld Technical Report (arXiv)</a></li>
+<li><a href="https://qwen.ai/blog?id=qwen-robotworld">Qwen-RobotWorld (Qwen Blog)</a></li>
+<li><a href="https://arxiv.org/abs/2502.13923">Qwen2.5-VL Technical Report (arXiv)</a></li>
+<li><a href="https://arxiv.org/abs/2503.20314">Wan: Open and Advanced Large-Scale Video Generative Models (arXiv)</a></li>
+<li><a href="https://arxiv.org/abs/2403.03206">Scaling Rectified Flow Transformers for High-Resolution Image Synthesis, SD3 (arXiv)</a></li>
+<li><a href="https://arxiv.org/abs/2210.02747">Flow Matching for Generative Modeling (arXiv)</a></li>
+<li><a href="https://arxiv.org/abs/2501.03575">Cosmos World Foundation Model Platform for Physical AI (arXiv)</a></li>
+<li><a href="https://arxiv.org/abs/2512.15840">Large Video Planner Enables Generalizable Robot Control, LVP (arXiv)</a></li>
+<li><a href="https://arxiv.org/abs/2505.09694">EWMBench: Evaluating Scene, Motion, and Semantic Quality in Embodied World Models (arXiv)</a></li>
+<li><a href="https://arxiv.org/abs/2505.12705">DreamGen: Unlocking Generalization in Robot Learning through Neural Trajectories (arXiv)</a></li>
+<li><a href="https://arxiv.org/abs/2502.20694">WorldModelBench: Judging Video Generation Models as World Models (arXiv)</a></li>
+<li><a href="https://huggingface.co/datasets/nvidia/PBench">PBench: A Physical AI Benchmark for World Models (Hugging Face)</a></li>
+<li><a href="https://arxiv.org/abs/2506.18088">RoboTwin 2.0 (arXiv)</a></li>
+</ul>
+
+  <a href="https://github.com/Pseudo-Lab/hello-world-models/edit/main/docs/review/qwen-robotworld.md" title="Edit this page" class="md-content__button md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75z"></path></svg>
+  </a>
+
+
+
+  
+  <a href="https://github.com/Pseudo-Lab/hello-world-models/raw/main/docs/review/qwen-robotworld.md" title="Download source" class="md-content__button md-icon" download="">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 20h14v-2H5m14-9h-4V3H9v6H5l7 7z"></path></svg>
+  </a>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.top", "toc.follow", "search.highlight", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c8b220af.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../javascripts/sidebar-toggle.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": false, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

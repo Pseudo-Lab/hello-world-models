@@ -1,0 +1,3070 @@
+<!DOCTYPE html><html lang="ko" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="World Models 논문 리뷰 및 스터디 자료">
+      
+      
+      
+      
+        <link rel="prev" href="../cosmos/">
+      
+      
+        <link rel="next" href="../qwen-robotworld/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.7">
+    
+    
+  <title>Hello, World! — World Models Study</title>
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.8608ea7d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <script>
+    /* 페이지를 그리기 전에 목차 접힘 상태를 적용해 깜빡임을 막는다 */
+    try {
+      if (localStorage.getItem("hwm.sidebarCollapsed") === "1") {
+        document.documentElement.classList.add("sidebar-collapsed")
+      }
+    } catch (e) {}
+  </script>
+
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mundo-towards-customizable-world-models" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <button class="md-header__button md-icon sidebar-toggle" type="button" aria-label="목차 접기 ([)" title="목차 접기 ([)" aria-pressed="false">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </button>
+    <a href="../.." title="홈" class="md-header__button md-logo" aria-label="홈" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Hello, World! — World Models Study
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MUNDO
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Pseudo-Lab/hello-world-models" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    Pseudo-Lab/hello-world-models
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Hello, World!" class="md-nav__button md-logo" aria-label="Hello, World!" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path></svg>
+
+    </a>
+    Hello, World!
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Pseudo-Lab/hello-world-models" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    Pseudo-Lab/hello-world-models
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Overview
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Overview
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../season1-review/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Season 1 Review (2026)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wm-robot-survey/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    World Model for Robot Learning Survey (2026)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Model-Based RL
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Model-Based RL
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../world-models/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    World Models (2018)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../planet/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PlaNet (2019)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dreamer/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Dreamer (2020)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../muzero/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MuZero (2020)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dreamer-v2/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DreamerV2 (2021)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dreamer-v3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DreamerV3 (2023)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dreamer-v4/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DreamerV4 (2025)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Sequence-Based World Models
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Sequence-Based World Models
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trajectory-transformer/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Trajectory Transformer (2021)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Predictive World Models
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Predictive World Models
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../v-jepa/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    V-JEPA (2023)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Generative World Models
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Generative World Models
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gaia-1/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GAIA-1 (2023)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../genie/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Genie (2024)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cosmos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cosmos (2025)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    MUNDO (2026)
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    MUNDO (2026)
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      Summary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-motivation-world-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Motivation — 특정 장면 하나를 위한 world model
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Motivation — 특정 장면 하나를 위한 world model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 문제 설정
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 기존 접근의 한계
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-key-idea-inference" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 Key Idea — 기능별 모듈을 inference 시점에 조합
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4 전체 구성
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-related-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Related Work
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Related Work">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-video-world-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Video World Models
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-physics-grounded-video-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Physics-Grounded Video Generation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-feed-forward-scene-reconstruction" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Feed-Forward Scene Reconstruction
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-coding-agents-for-scene-reconstruction" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Coding Agents for Scene Reconstruction
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-world-model-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. World Model 정의와 Proxy 표현
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. World Model 정의와 Proxy 표현">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-world-model-eq-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 World model의 네 요소 (Eq. 1–3)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-proxy-representation" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Proxy representation
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-agentic-proxy-world-reconstruction" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Agentic Proxy World Reconstruction
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Agentic Proxy World Reconstruction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 왜 agent에게 맡기는가
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-i-proposals" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 (i) Proposals
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-ii-composition" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 (ii) Composition
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-iii-render-and-compare-refinement" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 (iii) Render-and-Compare Refinement
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-code-driven-physical-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Code-Driven Physical Simulation
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Code-Driven Physical Simulation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-scene-program" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 Scene program
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-mujoco-contact-geometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 MuJoCo 실행과 contact geometry
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-proxy-conditioned-video-rendering" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Proxy-Conditioned Video Rendering
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Proxy-Conditioned Video Rendering">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-proxy-video" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 Proxy video
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-renderer-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 Renderer architecture
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-inference" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3 학습과 inference 설정
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-training-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4 Training data
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-long-video-inference" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.5 Long video inference
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-experiments" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Experiments
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Experiments">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-proxy-reconstruction" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 Proxy Reconstruction
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-camera-controlled-video-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 Camera-Controlled Video Generation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-physical-interaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 Physical Interaction
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-ablation-studies" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4 Ablation Studies
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Applications
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Applications">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.1 물리 속성 제어
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-spatial-exploration" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.2 Spatial Exploration
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-long-takes" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.3 Long Takes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-embodied-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.4 Embodied Simulation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-bullet-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.5 Bullet Time
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#86-dense-3d-tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.6 Dense 3D Tracking
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. 결론
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. 한계
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. 마무리
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      참고문헌
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../qwen-robotworld/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Qwen-RobotWorld (2026)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      Summary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-motivation-world-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Motivation — 특정 장면 하나를 위한 world model
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Motivation — 특정 장면 하나를 위한 world model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 문제 설정
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 기존 접근의 한계
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-key-idea-inference" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 Key Idea — 기능별 모듈을 inference 시점에 조합
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4 전체 구성
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-related-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Related Work
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Related Work">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-video-world-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Video World Models
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-physics-grounded-video-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Physics-Grounded Video Generation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-feed-forward-scene-reconstruction" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Feed-Forward Scene Reconstruction
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-coding-agents-for-scene-reconstruction" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Coding Agents for Scene Reconstruction
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-world-model-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. World Model 정의와 Proxy 표현
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. World Model 정의와 Proxy 표현">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-world-model-eq-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 World model의 네 요소 (Eq. 1–3)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-proxy-representation" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Proxy representation
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-agentic-proxy-world-reconstruction" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Agentic Proxy World Reconstruction
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Agentic Proxy World Reconstruction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 왜 agent에게 맡기는가
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-i-proposals" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 (i) Proposals
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-ii-composition" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 (ii) Composition
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-iii-render-and-compare-refinement" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 (iii) Render-and-Compare Refinement
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-code-driven-physical-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Code-Driven Physical Simulation
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Code-Driven Physical Simulation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-scene-program" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 Scene program
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-mujoco-contact-geometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 MuJoCo 실행과 contact geometry
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-proxy-conditioned-video-rendering" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Proxy-Conditioned Video Rendering
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Proxy-Conditioned Video Rendering">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-proxy-video" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 Proxy video
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-renderer-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 Renderer architecture
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-inference" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3 학습과 inference 설정
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-training-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4 Training data
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-long-video-inference" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.5 Long video inference
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-experiments" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Experiments
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Experiments">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-proxy-reconstruction" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 Proxy Reconstruction
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-camera-controlled-video-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 Camera-Controlled Video Generation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-physical-interaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 Physical Interaction
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-ablation-studies" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4 Ablation Studies
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Applications
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Applications">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.1 물리 속성 제어
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-spatial-exploration" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.2 Spatial Exploration
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-long-takes" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.3 Long Takes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-embodied-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.4 Embodied Simulation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-bullet-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.5 Bullet Time
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#86-dense-3d-tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.6 Dense 3D Tracking
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. 결론
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. 한계
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. 마무리
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      참고문헌
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="mundo-towards-customizable-world-models">MUNDO: Towards Customizable World Models<a class="headerlink" href="#mundo-towards-customizable-world-models" title="Permanent link">¶</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Information</p>
+<ul>
+<li><strong>Title:</strong> MUNDO: Towards Customizable World Models</li>
+<li><strong>Venue:</strong> arXiv 2026</li>
+<li><strong>Paper:</strong> <a href="https://arxiv.org/abs/2611.37932">arXiv</a></li>
+<li><strong>Project:</strong> <a href="https://mundo-world-model.github.io/">Project Page</a></li>
+<li><strong>Presenter:</strong> 유지형</li>
+<li><strong>Last updated:</strong> 2026-12-11</li>
+</ul>
+</div>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">¶</a></h2>
+<p>MUNDO는 customizable world model이다. 한 장소를 찍은 사진 몇 장(context view)으로 그 장소 전용 world를 만들고 그 안에서 camera를 움직이거나 물체에 힘을 주거나 중력·마찰 같은 물리 조건을 바꿔 볼 수 있게 한다. NTU S-Lab, Imperial College London, Oxford, ACE Robotics 소속 저자들이 썼다.</p>
+<ul>
+<li>World state는 편집하고 실행할 수 있는 scene program으로 video model 밖에 따로 둔다. 물체는 category, 3D box, 질량·마찰·반발계수로만 표현하고 생김새는 기록하지 않는다.</li>
+<li>VLM agent가 3D detector의 box 후보를 장면 하나로 조합하고, 그려 본 결과를 사진과 비교하면서 수치 fitting으로 다듬는다(agentic reconstruction).</li>
+<li>Physics engine(MuJoCo)이 program을 실행해 움직임과 접촉을 계산하고 그 결과를 category 색만 칠한 proxy video로 그린다.</li>
+<li>MiniMax H3 Ref2VA를 LoRA로 fine-tune한 renderer가 proxy video를 따라가면서 context view의 생김새를 입혀 최종 영상을 만든다.</li>
+<li>모듈끼리는 scene program과 proxy frame 두 interface로만 연결되므로 VLM, 3D foundation model, video foundation model의 발전을 그대로 물려받을 수 있다.</li>
+<li>CA-1M 3D box 복원 F1@25에서 가장 강한 baseline인 Boxer를 41.0에서 51.3으로 넘는다. Camera-controlled 생성 PSNR은 ScanNet++와 Tanks and Temples 모두에서, 물리 상호작용 영상의 trajectory IoU는 0.83으로 가장 높다.</li>
+</ul>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/01_teaser.jpg" data-desc-position="bottom"><img alt="MUNDO 개요: context view로 만든 3D proxy world에서 탐색, 물리 상호작용, 동적 simulation" src="../../assets/mundo/01_teaser.jpg" width="820"></a>
+<br>
+<figcaption>Figure 1</figcaption>
+</figure>
+<h2 id="1-motivation-world-model">1. Motivation — 특정 장면 하나를 위한 world model<a class="headerlink" href="#1-motivation-world-model" title="Permanent link">¶</a></h2>
+<h3 id="11">1.1 문제 설정<a class="headerlink" href="#11" title="Permanent link">¶</a></h3>
+<p>World model은 world의 state와, action을 줬을 때 그 state가 어떻게 바뀌는지를 표현하는 모델이다. Robotics나 content 제작에서는 이 능력이 특정 환경 하나에 대해 필요한 경우가 많고 손에 있는 자료는 대개 사진 몇 장뿐이다.</p>
+<p>논문이 원하는 world에서는 공간을 돌아다니고 물체를 움직이며 물리 조건이 바뀌면 움직임이 어떻게 달라지는지 simulation할 수 있어야 한다. 그러면서 두 조건을 지켜야 한다.</p>
+<ul>
+<li>생김새와 구조는 실제로 찍은 장면과 같아야 한다.</li>
+<li>움직임은 지정한 action과 물리 조건을 따라야 한다.</li>
+</ul>
+<p>어려운 점은 장면의 외관, 공간 배치, action, 물리 속성이 학습 데이터에서 한 번도 같이 나온 적 없는 조합일 수 있다는 것이다.</p>
+<h3 id="12">1.2 기존 접근의 한계<a class="headerlink" href="#12" title="Permanent link">¶</a></h3>
+<p>기존 접근은 두 갈래다.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Video 기반 world model</th>
+<th>Program · simulator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>방식</td>
+<td>과거 frame과 action으로 다음 frame을 생성</td>
+<td>명시적인 state와 규칙을 실행</td>
+</tr>
+<tr>
+<td>강점</td>
+<td>외관과 움직임에 대한 prior가 풍부하고, viewpoint 일관성도 좋아지는 중</td>
+<td>Action이나 물리 속성을 바꾸면 움직임을 다시 계산할 수 있음</td>
+</tr>
+<tr>
+<td>약점</td>
+<td>질량·마찰 같은 물리 속성이 모델 안에 숨어 있어 직접 바꿀 수 없음. 그럴듯해 보여도 물리적으로 맞는다는 보장이 없음</td>
+<td>먼저 이미지에서 물체와 배치를 복원해야 함. 복원한 장면이 원본과 달라 보이고, 이를 메우려면 정밀한 geometry와 material이 필요함</td>
+</tr>
+</tbody>
+</table>
+<p>Video 기반 모델로 관측된 궤적을 재현할 수는 있어도 그 결과는 한 가지 조건에서 일어난 일을 따라 그린 데 그친다. 힘이나 마찰을 바꿨을 때 움직임이 어떻게 달라져야 하는지는 정해 주지 못한다. 이런 개입을 지원하려면 물체, 물리 속성, 움직임을 정하는 관계를 명시적이고 실행 가능한 형태로 갖춰야 한다.</p>
+<p>그런데 물리 계산만 놓고 보면 생김새가 없는 단순한 proxy로도 충분할 수 있다.</p>
+<h3 id="13-key-idea-inference">1.3 Key Idea — 기능별 모듈을 inference 시점에 조합<a class="headerlink" href="#13-key-idea-inference" title="Permanent link">¶</a></h3>
+<p>논문은 모델 하나가 결과 전체를 예측하게 하는 대신, inference 시점에 perception, reasoning, simulation, video generation을 각각 잘하는 모듈을 조합한다.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/02_key_idea.png" data-desc-position="bottom"><img alt="End-to-end video model과 MUNDO의 모듈 조합 비교" src="../../assets/mundo/02_key_idea.png" width="820"></a>
+<br>
+<figcaption>기존 방식과 MUNDO의 구조 비교 (발표 자료)</figcaption>
+</figure>
+<p>MUNDO는 물체 배치와 물리 속성을 실행 가능한 world state에 담아 사진에 남아 있는 시각적 디테일과 분리한다. 이렇게 나눠 두면 세 가지를 얻는다.</p>
+<ul>
+<li>Proxy에는 상호작용에 필요한 형상만 있으면 되고 생김새는 renderer가 사진에서 가져온다.</li>
+<li>장면, action, 물리 설정을 학습 때 같이 본 적 없는 조합으로 다시 묶을 수 있다.</li>
+<li>더 좋은 모듈로 바꾸면 바로 이득을 본다. Agent model을 바꾼 ablation(7.4절)이 그 예다.</li>
+</ul>
+<h3 id="14">1.4 전체 구성<a class="headerlink" href="#14" title="Permanent link">¶</a></h3>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/03_overview.jpg" data-desc-position="bottom"><img alt="MUNDO의 세 구성 요소: agentic reconstruction, code-driven simulation, proxy-conditioned rendering" src="../../assets/mundo/03_overview.jpg" width="880"></a>
+<br>
+<figcaption>Figure 2</figcaption>
+</figure>
+<p>MUNDO는 세 구성 요소를 명시적인 3D proxy world로 연결한다.</p>
+<ol>
+<li><strong>Agentic proxy world reconstruction</strong> — Agent가 3D detector의 box 후보를 장면 하나로 조합한 뒤 render-and-compare와 수치 fitting으로 다듬어 초기 proxy world를 만든다.</li>
+<li><strong>Code-driven physical simulation</strong> — Instruction이 오면 agent가 action을 scene program에 적고 physics engine이 그 program을 실행해 state의 변화를 계산한다.</li>
+<li><strong>Proxy-conditioned video rendering</strong> — Camera 경로를 따라 state를 그린 proxy video를 video diffusion transformer가 실제 영상처럼 rendering한다.</li>
+</ol>
+<p>모듈 사이의 interface는 scene program과 proxy frame뿐이다. Scene program은 perception·reasoning을 simulation에 연결하고 simulation 결과는 proxy frame을 거쳐 video generation으로 넘어간다.</p>
+<p>구현에서 agent는 Codex harness 위의 GPT-6 Astra, physics engine은 MuJoCo, renderer는 MiniMax H3 Ref2VA에 rank 128 LoRA를 붙여 fine-tune한 모델이다.</p>
+<h2 id="2-related-work">2. Related Work<a class="headerlink" href="#2-related-work" title="Permanent link">¶</a></h2>
+<h3 id="21-video-world-models">2.1 Video World Models<a class="headerlink" href="#21-video-world-models" title="Permanent link">¶</a></h3>
+<p>과거 frame과 action으로 다음 observation을 생성하는 모델들이다(<a href="../genie/">Genie</a>, Genie 3, DIAMOND, GameNGen, <a href="../cosmos/">Cosmos</a>, GameFactory). 요즘은 MiniMax H3나 Wan 같은 대형 video generator 위에 만든다. 공통 문제는 rollout이 길어지거나 camera가 제자리로 돌아올 때 장면이 달라지는 drift다. Drift를 줄이려는 시도는 세 방향에서 나왔다.</p>
+<ul>
+<li>History frame을 쓰는 방식을 바꾼다: Diffusion Forcing, Self Forcing, History-guided video diffusion, FramePack</li>
+<li>Memory에서 과거 frame을 검색한다: WorldMem, VMem, Context as Memory</li>
+<li>명시적인 3D를 rendering해서 condition으로 준다: Gen3C, ViewCrafter, Holo4D, Puffin-World</li>
+</ul>
+<p>그래도 world는 여전히 모델 안에 있어서 직접 편집할 수 없다. MUNDO는 world를 실행 가능한 program으로 밖에 두고 video model에는 rendering만 맡긴다.</p>
+<h3 id="22-physics-grounded-video-generation">2.2 Physics-Grounded Video Generation<a class="headerlink" href="#22-physics-grounded-video-generation" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>학습이나 condition으로 물리를 넣는 video model</strong> (PISA, PhysCtrl, Go-with-the-Flow 등): simulation data로 학습하거나 힘과 움직임을 condition으로 받지만 물리 parameter는 여전히 모델 안에 숨어 있다.</li>
+<li><strong>Simulator가 직접 그리는 방식</strong> (PhysGen3D, PhysGaussian, PhysDreamer): parameter는 명시적이지만 그리려면 완전한 외관 모델이 필요하다.</li>
+<li><strong>Simulation 결과를 video generator로 그리는 방식</strong> (PhysGen, WonderPlay, RealWonder, PerpetualWonder): 대부분 이미지 한 장이나 template로 장면을 만들어서 그 이미지에 보이는 영역만 다룬다.</li>
+</ul>
+<p>여러 view로 장소 전체를 복원하므로 MUNDO는 world 하나로 돌아다니기와 상호작용을 모두 지원한다.</p>
+<h3 id="23-feed-forward-scene-reconstruction">2.3 Feed-Forward Scene Reconstruction<a class="headerlink" href="#23-feed-forward-scene-reconstruction" title="Permanent link">¶</a></h3>
+<p>한 번의 forward pass로 geometry(VGGT, π³, Depth Anything 3), 3D Gaussian(pixelSplat, MVSplat, AnySplat), object box(Boxer, CuTR, SpatialLM)를 뽑거나, diffusion prior로 안 보이는 view를 생성하는(CAT3D, ReconFusion, SEVA, FrameCrafter) 방법들이다. 한계는 세 가지다.</p>
+<ol>
+<li>출력에 geometry와 외관만 있고 물체 구분, 물리 속성, 규칙이 없어서 simulation이나 편집을 할 수 없다.</li>
+<li>한 번에 예측하다 보니 물체를 놓치거나, 중복하거나, 엉뚱한 곳에 둔다.</li>
+<li>이 출력으로 video model을 움직여도 실제 움직임과 상호작용은 결국 video model이나 원본 video에서 나온다.</li>
+</ol>
+<h3 id="24-coding-agents-for-scene-reconstruction">2.4 Coding Agents for Scene Reconstruction<a class="headerlink" href="#24-coding-agents-for-scene-reconstruction" title="Permanent link">¶</a></h3>
+<p>Coding agent는 program을 쓰고 실행한 뒤 결과를 이미지와 비교하며 고쳐 나간다. Code는 명시적이고 편집할 수 있으며 실행하고 rendering해서 검증할 수도 있다.</p>
+<ul>
+<li><strong>Code world model</strong> (Code World Model, Programmable World Model, Code Video Model): agent가 실제로 찍은 장소를 복원하는 대신 video model이 그릴 world를 code로 새로 지어낸다.</li>
+<li><strong>Agentic reconstruction</strong> (AgentSTAR, LiteReality-Agent): render-and-compare로 형상을 다듬거나 scan을 simulation용 방으로 바꾼다.</li>
+<li><strong>Real-to-sim</strong> (URDFormer, Real2Code, RialTo): 정교한 asset을 만드는 게 목표다.</li>
+</ul>
+<p>Agent는 render를 여러 view와 비교하면서 view에 걸친 오류를 고칠 수 있다. Feed-forward pass 한 번으로는 안 되는 일이다. MUNDO는 coding agent로 detector 후보를 여러 view에 걸쳐 고치고 simulation에 필요한 배치, 충돌 형상, 물리 parameter만 남긴다.</p>
+<h2 id="3-world-model-proxy">3. World Model 정의와 Proxy 표현<a class="headerlink" href="#3-world-model-proxy" title="Permanent link">¶</a></h2>
+<h3 id="31-world-model-eq-13">3.1 World model의 네 요소 (Eq. 1–3)<a class="headerlink" href="#31-world-model-eq-13" title="Permanent link">¶</a></h3>
+<p>논문은 world model을 state, action, transition, observation 네 가지로 정의한다.</p>
+<table>
+<thead>
+<tr>
+<th>요소</th>
+<th>MUNDO에서의 구현</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>State <span class="arithmatex">\(S_t\)</span></td>
+<td>Proxy world. 물체마다 category, 위치·크기, 물리 속성이 있고, 바닥과 벽 같은 주변 surface가 함께 들어 있다</td>
+</tr>
+<tr>
+<td>Action <span class="arithmatex">\(a_t\)</span></td>
+<td>World에 가하는 변화. 힘, 초기 속도, 정해진 움직임(scripted motion), 중력 같은 전역 parameter 변경. 직접 주거나 text instruction에서 만든다</td>
+</tr>
+<tr>
+<td>Transition <span class="arithmatex">\(f\)</span></td>
+<td>Physics engine이 계산한다</td>
+</tr>
+<tr>
+<td>Observation <span class="arithmatex">\(x_{1:T}\)</span></td>
+<td>Target camera 경로 <span class="arithmatex">\(c_{1:T}\)</span>를 따라 본 video</td>
+</tr>
+</tbody>
+</table>
+<p><span class="arithmatex">\(K\)</span>장의 context view <span class="arithmatex">\(\mathcal{I} = \{I_k\}_{k=1}^{K}\)</span>가 주어지면, agentic reconstruction <span class="arithmatex">\(\mathcal{R}\)</span>이 초기 state와 각 context view의 camera를 복원한다.</p>
+<div class="arithmatex">\[
+S_0,\; \{\bar{c}_k\}_{k=1}^{K} = \mathcal{R}(\mathcal{I}) \tag{1}
+\]</div>
+<p>State는 action에 따라 바뀌고 이 transition은 physics engine이 계산한다.</p>
+<div class="arithmatex">\[
+S_{t+1} = f(S_t,\, a_t) \tag{2}
+\]</div>
+<p>마지막으로 video diffusion model이 state들을 video로 rendering한다. 학습 대상은 다음 조건부 분포다.</p>
+<div class="arithmatex">\[
+p_\theta\big(x_{1:T} \mid \pi(S_{1:T},\, c_{1:T}),\; \mathcal{I},\; y\big) \tag{3}
+\]</div>
+<p><span class="arithmatex">\(\pi\)</span>는 state를 target 경로를 따라 proxy frame으로 rasterize하는 함수이고 <span class="arithmatex">\(y\)</span>는 text prompt다. 세 식 가운데 (3)의 renderer만 학습된다. (1)은 학습하지 않는 agent와 기존 모델들이, (2)는 physics engine이 맡는다.</p>
+<h3 id="32-proxy-representation">3.2 Proxy representation<a class="headerlink" href="#32-proxy-representation" title="Permanent link">¶</a></h3>
+<p>World state에서 세밀한 외관은 빼도 된다. <a href="../v-jepa/">V-JEPA</a> 같은 JEPA 계열 world model도 pixel 디테일을 버리고 추상적인 표현 공간에서 예측한다. MUNDO는 이 추상화를 명시적으로 한다. Proxy는 생김새 없이 물체가 어디 있고 공간을 얼마나 차지하는지만 기록한다.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/04_proxy.png" data-desc-position="bottom"><img alt="Proxy frame과 rendering 결과, 3D box parameter" src="../../assets/mundo/04_proxy.png" width="860"></a>
+<br>
+<figcaption>Proxy frame, rendering 결과, box parameter (발표 자료)</figcaption>
+</figure>
+<p>물체 <span class="arithmatex">\(i\)</span>는 semantic category 하나와 3D bounding box <span class="arithmatex">\(b_i = (p_i, s_i, \psi_i)\)</span>로 표현한다. <span class="arithmatex">\(p_i \in \mathbb{R}^3\)</span>는 중심, <span class="arithmatex">\(s_i \in \mathbb{R}^3_+\)</span>는 크기, <span class="arithmatex">\(\psi_i\)</span>는 yaw다. 바닥과 벽 같은 주변 구조는 평면 surface로 표현한다. Renderer가 context view를 보고 표면 디테일과 외관을 채운다.</p>
+<h2 id="4-agentic-proxy-world-reconstruction">4. Agentic Proxy World Reconstruction<a class="headerlink" href="#4-agentic-proxy-world-reconstruction" title="Permanent link">¶</a></h2>
+<h3 id="41-agent">4.1 왜 agent에게 맡기는가<a class="headerlink" href="#41-agent" title="Permanent link">¶</a></h3>
+<p>사진 몇 장으로 proxy를 만드는 일은 대부분 "장면에 무엇이 있는가"를 정하는 문제다. 어떤 물체가 있는지, 여러 view에서 잡힌 것 중 어느 것이 같은 물체인지, 방이 어디서 끝나는지는 사진 한 장이 아니라 장면 전체를 봐야 답할 수 있다. 최근 VLM이 이런 공간 추론을 빠르게 잘하게 되었으므로 논문은 VLM agent가 세 단계로 proxy world를 만들게 한다.</p>
+<ol>
+<li>Proposals — box 후보를 모은다.</li>
+<li>Composition — 후보를 장면 하나로 조합한다.</li>
+<li>Render-and-compare refinement — 그려 보고 사진과 비교하며 다듬는다.</li>
+</ol>
+<p>Agent는 아래에 나오는 tool을 통해서만 장면에 접근한다.</p>
+<h3 id="42-i-proposals">4.2 (i) Proposals<a class="headerlink" href="#42-i-proposals" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Camera와 depth:</strong> 촬영 데이터에 있으면 그 값을 쓴다. 없으면 3D foundation model π³로 context view의 camera와 dense depth를 추정한다.</li>
+<li><strong>Category와 바닥:</strong> Agent가 view에 보이는 물체 category를 나열하고 바닥 pixel을 6개 이상 찍는다. 이 점들과 depth로 장면의 위아래 방향을 맞춘다.</li>
+<li><strong>3D box 후보:</strong> 기성 3D detector인 Boxer가 이 category들을 prompt로 받아 box를 제안한다.</li>
+</ul>
+<p>후보 box는 형상 자체는 정확한 편이지만 한 번에 예측하다 보니 문제가 남는다. 물체를 놓치고 view마다 같은 물체를 중복하며 없는 box를 끼워 넣는다. 벽 같은 주변 구조도 대개 불완전하다. Detector는 view 사이나 장면 전체의 일관성을 따지지 않는다.</p>
+<h3 id="43-ii-composition">4.3 (ii) Composition<a class="headerlink" href="#43-ii-composition" title="Permanent link">¶</a></h3>
+<p><strong>Detector가 놓친 물체 보완.</strong> 같은 category로 SAM 3를 돌려 mask를 얻는다. Mask를 depth로 3D 점으로 올리고 view끼리 대응시킨 다음 upright box로 감싼다. 이 box가 기존 Boxer box와 겹치지 않으면 새 후보로 추가한다.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/05_sam3_lift.png" data-desc-position="bottom"><img alt="SAM 3 mask를 3D로 올려 box 후보를 만드는 과정" src="../../assets/mundo/05_sam3_lift.png" width="860"></a>
+<br>
+<figcaption>SAM 3로 놓친 물체를 보완하는 과정 (발표 자료)</figcaption>
+</figure>
+<p><strong>Agent의 장면 조합.</strong> Agent는 context view와 모든 후보를 위에서 내려다본 BEV 이미지를 받아 tool 없이 한 번의 호출로 scene program을 쓴다.</p>
+<ul>
+<li>후보마다 그대로 둘지(keep), 같은 물체의 조각끼리 합칠지(merge), 가짜라서 뺄지(omit)를 정한다. 뺄 때는 이유를 남긴다.</li>
+<li>빠진 물체를 새로 넣을 때는 box와 함께 그 물체가 보이는 view를 근거로 대야 한다.</li>
+<li>실내는 바닥, 벽, 천장, 실외는 ground와 open sky로 layout을 쓰고 기둥·계단·건물 같은 구조물도 넣는다. 바닥은 depth에 평면을 맞추고 벽은 view에서 보이는 방 경계를 따라 세운다.</li>
+</ul>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/06_composition.png" data-desc-position="bottom"><img alt="Context view와 BEV를 받아 후보를 유지·병합·생략·추가하는 composition 단계" src="../../assets/mundo/06_composition.png" width="860"></a>
+<br>
+<figcaption>Composition 단계 (발표 자료)</figcaption>
+</figure>
+<p>Agent는 장면에 무엇이 있어야 하는지를 정하고 각 물체가 놓일 위치는 복원한 depth로 잡는다. 사용자는 text prompt로 이 판단에 개입할 수 있다(예: "벽에 걸린 그림도 넣어라").</p>
+<h3 id="44-iii-render-and-compare-refinement">4.4 (iii) Render-and-Compare Refinement<a class="headerlink" href="#44-iii-render-and-compare-refinement" title="Permanent link">¶</a></h3>
+<p><strong>Editing loop.</strong> 반복마다 현재 proxy를 context camera 시점에서 그려 view 위에 겹친다(overlay, 물체마다 다른 색). Agent는 이 overlay와, SAM 3 mask와 맞지 않는 box 목록을 보고 어긋난 곳을 찾는다.</p>
+<ul>
+<li><strong>읽기 전용 tool:</strong> 원하는 view의 overlay 그리기, 물체 하나 확대하기, 주어진 pixel의 depth와 3D 점 조회하기</li>
+<li><strong>편집 tool:</strong> scene program 수정, mask의 3D 점에 box 다시 맞추기, 찍은 pixel에 벽·바닥·천장 맞추기, box 하나에 대해 Eq. (4) 풀기</li>
+</ul>
+<p>편집할 때마다 전후 overlay가 함께 돌아와서 agent가 효과를 바로 확인할 수 있다. 물체가 빠지거나 중복되거나 가짜인 문제는 agent가 직접 고친다. 위치나 크기가 살짝 어긋난 정도라면 fitting tool을 불러 solver에 맡긴다.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/07_editing_loop.png" data-desc-position="bottom"><img alt="Overlay를 보고 scene 편집과 fitting tool을 고르는 editing loop" src="../../assets/mundo/07_editing_loop.png" width="860"></a>
+<br>
+<figcaption>Editing loop (발표 자료)</figcaption>
+</figure>
+<p><strong>Numerical fitting (Eq. 4).</strong> Agent는 box edge가 보이는 view 집합 <span class="arithmatex">\(V_{\text{fit}}\)</span>에서 edge마다 점 두 개를 찍어 <span class="arithmatex">\(\hat{e}\)</span>로 표시하고 위치·크기·yaw 중 무엇을 고칠지 <span class="arithmatex">\(\phi_i \subseteq \{p_i, s_i, \psi_i\}\)</span>를 고른다. 그러면 least-squares solver가 다음을 푼다.</p>
+<div class="arithmatex">\[
+\phi_i^{\star} = \arg\min_{\phi_i} \sum_{v \in V_{\text{fit}}} \sum_{e} \rho\Big(d\big(\hat{e}_v,\; \Pi_{\bar{c}_v}(e;\, b_i)\big)\Big) \tag{4}
+\]</div>
+<p><span class="arithmatex">\(\Pi_{\bar{c}_v}(e; b_i)\)</span>는 box <span class="arithmatex">\(b_i\)</span>의 edge <span class="arithmatex">\(e\)</span>를 view <span class="arithmatex">\(v\)</span>에 투영한 것이고 <span class="arithmatex">\(d\)</span>는 찍은 점과 투영된 edge 사이의 image 거리, <span class="arithmatex">\(\rho\)</span>는 robust loss인 soft-<span class="arithmatex">\(\ell_1\)</span>이다. 업데이트 폭은 위치·크기·yaw의 작은 변화로 제한된다. <span class="arithmatex">\(V_{\text{fit}}\)</span> 밖의 나머지 view에서 그 edge의 오차가 0.5 pixel 넘게 늘어나는 결과는 버린다.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/08_numerical_fit.png" data-desc-position="bottom"><img alt="Fit 전에는 표시한 점과 box edge 사이에 거리가 있고, fit 후에는 box가 점을 지나간다" src="../../assets/mundo/08_numerical_fit.png" width="620"></a>
+<br>
+<figcaption>Numerical fitting 전후 (발표 자료)</figcaption>
+</figure>
+<p><strong>Review와 종료 조건.</strong> 편집이 끝나면 별도의 reviewer agent가 검토한다. Reviewer는 편집 agent와 context를 공유하지 않는 새 호출이다. Overlay, BEV, scene program을 받으며 읽기 전용 tool로 다른 view를 더 그려 볼 수 있다. 검토 끝에 승인하거나 문제 목록을 돌려준다. 문제는 해당 물체와 그 물체가 보이는 view에 묶여 다음 편집 session으로 넘어간다.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/09_review_loop.png" data-desc-position="bottom"><img alt="편집 session과 reviewer 사이의 반복" src="../../assets/mundo/09_review_loop.png" width="820"></a>
+<br>
+<figcaption>Review loop (발표 자료)</figcaption>
+</figure>
+<p>기본 설정에서 편집 session 하나는 tool call 30회, 300초로 제한된다. Loop는 reviewer가 승인하거나, 한 session이 장면을 바꾸지 않거나, tool call이 총 64회가 되면 끝난다.</p>
+<details class="note">
+<summary>Agent prompts (abridged, Appendix A.1)</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Planning
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Inspect all RGB input views and plan the vocabulary for open-vocabulary
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>instance detection. [...]
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>- Return concise distinct physical object categories. Include visible main
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  furniture, doors, windows, and user-requested objects. Avoid tiny clutter
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  unless requested.
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>- Select at least six pixels on the real walking floor, distributed across
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>  views and across the floor area. Under the open sky, they lie on the open
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>  ground people walk or drive on. [...]
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>Composition
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>Understand the whole scene and construct the initial complete program. [...]
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>- Proposals are boxes fitted to 3D points of detected instances. They are
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>  hypotheses: one physical object may arrive as several fragments (merge all
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>  their IDs into the single object), and a proposal can be spurious (omit it
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>  with a reason). Start every kept object from its proposal box and change
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>  only what the RGB contradicts.
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>- Things that are small and crowded together (books on a shelf, objects on a
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>  table, rows of seats) become one box for the group, or are left out when
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>  the group does not matter at the scale of the place. [...]
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>Review
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>Review the current scene independently, without editing it. The attached
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>images show the exported geometry as instance-colored RGB overlays. [...]
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>- Judge semantic completeness, object scope and placement, free space, glass,
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>  doors, walls, and RGB alignment. Numbers are diagnostics, not ground truth.
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>- Do not equate correct counts, separate instances, or approximate placement
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>  with alignment. Do not accept a scene just because compilation or
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>  numerical checks passed. [...]
+</code></pre></div>
+</details>
+<h2 id="5-code-driven-physical-simulation">5. Code-Driven Physical Simulation<a class="headerlink" href="#5-code-driven-physical-simulation" title="Permanent link">¶</a></h2>
+<h3 id="51-scene-program">5.1 Scene program<a class="headerlink" href="#51-scene-program" title="Permanent link">¶</a></h3>
+<p>MUNDO는 proxy world를 실행 가능한 scene program으로 저장한다. Python 함수를 한 번 호출할 때마다 JSON program에 항목이 하나씩 추가된다. 아래는 Figure 2의 예시다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">office</span> <span class="o">=</span> <span class="n">mundo</span><span class="o">.</span><span class="n">World</span><span class="p">(</span><span class="s2">"office"</span><span class="p">)</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">apple</span> <span class="o">=</span> <span class="n">office</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"apple"</span><span class="p">,</span> <span class="n">mass</span><span class="o">=</span><span class="mf">0.20</span><span class="p">)</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="o">...</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">t</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">3.45</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">apple</span><span class="o">.</span><span class="n">throw</span><span class="p">(</span><span class="n">at</span><span class="o">=</span><span class="n">monitor</span><span class="o">.</span><span class="n">top</span><span class="p">,</span> <span class="n">speed</span><span class="o">=</span><span class="mf">13.5</span><span class="p">))</span>
+</code></pre></div>
+<p>Agent는 "사과를 모니터 화면 위쪽 가운데로 세게 던진다"는 instruction을 3.45초에 실행되는 <code>throw</code> action으로 적었다. 저장된 JSON은 복원 결과와 상호작용 부분으로 나뉜다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span><span class="nt">"layout"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"kitchen"</span><span class="p">,</span><span class="w"> </span><span class="nt">"floor_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">   </span><span class="nt">"ceiling_height"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.37</span><span class="p">,</span><span class="w"> </span><span class="nt">"outer"</span><span class="p">:</span><span class="w"> </span><span class="p">[[</span><span class="mf">-1.97</span><span class="p">,</span><span class="w"> </span><span class="mf">-0.17</span><span class="p">],</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">   </span><span class="p">[</span><span class="mf">2.12</span><span class="p">,</span><span class="w"> </span><span class="mf">0.93</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mf">1.55</span><span class="p">,</span><span class="w"> </span><span class="mf">3.09</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mf">-2.55</span><span class="p">,</span><span class="w"> </span><span class="mf">1.99</span><span class="p">]],</span><span class="w"> </span><span class="err">...</span><span class="p">}],</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w"> </span><span class="nt">"objects"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cabinet_tall"</span><span class="p">,</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">   </span><span class="nt">"category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"kitchen cabinet"</span><span class="p">,</span><span class="w"> </span><span class="nt">"source_ids"</span><span class="p">:</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">   </span><span class="p">[</span><span class="s2">"boxer_0046"</span><span class="p">,</span><span class="w"> </span><span class="s2">"sam3_0078"</span><span class="p">,</span><span class="w"> </span><span class="s2">"sam3_0079"</span><span class="p">],</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">   </span><span class="nt">"box"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"translation"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">-1.76</span><span class="p">,</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span><span class="w"> </span><span class="mf">1.13</span><span class="p">],</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">     </span><span class="nt">"rotation"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.991</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.131</span><span class="p">],</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">     </span><span class="nt">"scale"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.60</span><span class="p">,</span><span class="w"> </span><span class="mf">0.64</span><span class="p">,</span><span class="w"> </span><span class="mf">2.26</span><span class="p">]},</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">   </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The apparent television proposal is glossy tall cabinetry."</span><span class="p">},</span><span class="w"> </span><span class="err">...</span><span class="p">],</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w"> </span><span class="nt">"omissions"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"source_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"boxer_0016"</span><span class="p">,</span><span class="w"> </span><span class="s2">"boxer_0103"</span><span class="p">],</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">   </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Displaced duplicate hypotheses for plant_sink"</span><span class="p">}]}</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="p">{</span><span class="nt">"moving"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"chair_1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"mass"</span><span class="p">:</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">   </span><span class="nt">"friction"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="nt">"restitution"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">   </span><span class="nt">"v0"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.18</span><span class="p">,</span><span class="w"> </span><span class="mf">-0.68</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">]}],</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w"> </span><span class="nt">"gravity_events"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"t"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="nt">"g"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.2</span><span class="p">]},</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">   </span><span class="p">{</span><span class="nt">"t"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"g"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mf">-9.81</span><span class="p">]}]}</span>
+</code></pre></div>
+<ul>
+<li><strong>복원 결과:</strong> 방의 layout, 물체마다 category와 미터 단위 oriented box, 어떤 후보들을 합쳤는지(<code>source_ids</code>)와 그 이유, 그리고 뺀 후보와 그 이유(<code>omissions</code>)가 들어간다.</li>
+<li><strong>상호작용:</strong> 움직이는 물체의 질량, 마찰, 반발계수와 시간이 정해진 action(초기 속도, 가한 힘, 중력 같은 전역 설정 변경)이 들어간다.</li>
+</ul>
+<p>Text instruction이 오면 agent가 action과 그에 필요한 물리 parameter를 쓴다. 사용자가 program을 직접 고쳐 물체를 추가하거나 속성이나 camera 방향을 바꿀 수도 있다.</p>
+<h3 id="52-mujoco-contact-geometry">5.2 MuJoCo 실행과 contact geometry<a class="headerlink" href="#52-mujoco-contact-geometry" title="Permanent link">¶</a></h3>
+<p>실행할 때는 agent가 scene program을 MuJoCo model로 바꾸는 script를 쓴다. Layout과 움직이지 않는 물체는 고정된 collider가 되고 움직이는 물체는 program에 저장된 속성대로 rigid body가 된다. 이 model을 step해서 나온 state <span class="arithmatex">\(S_{1:T}\)</span>를 proxy video로 그린다. Physics engine이 Eq. (2)의 <span class="arithmatex">\(f\)</span>를 계산하므로 움직임과 접촉은 물리적으로 근거가 있다.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/10_mujoco.png" data-desc-position="bottom"><img alt="Scene program을 MuJoCo model로 compile해 state와 proxy video를 만드는 흐름" src="../../assets/mundo/10_mujoco.png" width="860"></a>
+<br>
+<figcaption>Scene program에서 proxy video까지 (발표 자료)</figcaption>
+</figure>
+<p>형상을 얼마나 정밀하게 할지는 task에 따라 다르다.</p>
+<ul>
+<li><strong>탐색(spatial exploration):</strong> camera만 움직이고 state는 정적이므로 box proxy로 충분하다.</li>
+<li><strong>물리 상호작용:</strong> 서로 접촉하는 물체만 box에서 더 세밀한 형상으로 바꾼다. Agent가 context view의 실루엣에 맞춘 primitive를 조립하거나(예: 의자) 3D generator로 만들거나 기존 simulation용 asset(예: robot manipulator)을 불러온다.</li>
+</ul>
+<h2 id="6-proxy-conditioned-video-rendering">6. Proxy-Conditioned Video Rendering<a class="headerlink" href="#6-proxy-conditioned-video-rendering" title="Permanent link">¶</a></h2>
+<h3 id="61-proxy-video">6.1 Proxy video<a class="headerlink" href="#61-proxy-video" title="Permanent link">¶</a></h3>
+<p>State는 proxy video의 형태로 video model에 전달된다. 매 frame마다 <span class="arithmatex">\(\pi\)</span>가 그 순간의 state <span class="arithmatex">\(S_t\)</span>를 target camera <span class="arithmatex">\(c_t\)</span> 시점에서 proxy frame으로 rasterize한다. 모든 물체는 semantic category별로 정해진 단색으로, 조명 없이 칠한다.</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Color</th>
+<th>Category</th>
+<th>Color</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>unknown</td>
+<td><span style="display:inline-block;width:1em;height:1em;background:#30343B;border:1px solid #999;vertical-align:middle"></span> <code>30343B</code></td>
+<td>door</td>
+<td><span style="display:inline-block;width:1em;height:1em;background:#AD7756;border:1px solid #999;vertical-align:middle"></span> <code>AD7756</code></td>
+</tr>
+<tr>
+<td>object</td>
+<td><span style="display:inline-block;width:1em;height:1em;background:#EEEEEE;border:1px solid #999;vertical-align:middle"></span> <code>EEEEEE</code></td>
+<td>sky</td>
+<td><span style="display:inline-block;width:1em;height:1em;background:#6495ED;border:1px solid #999;vertical-align:middle"></span> <code>6495ED</code></td>
+</tr>
+<tr>
+<td>human</td>
+<td><span style="display:inline-block;width:1em;height:1em;background:#F39442;border:1px solid #999;vertical-align:middle"></span> <code>F39442</code></td>
+<td>water</td>
+<td><span style="display:inline-block;width:1em;height:1em;background:#237DBE;border:1px solid #999;vertical-align:middle"></span> <code>237DBE</code></td>
+</tr>
+<tr>
+<td>animal</td>
+<td><span style="display:inline-block;width:1em;height:1em;background:#CD964B;border:1px solid #999;vertical-align:middle"></span> <code>CD964B</code></td>
+<td>terrain</td>
+<td><span style="display:inline-block;width:1em;height:1em;background:#A58B68;border:1px solid #999;vertical-align:middle"></span> <code>A58B68</code></td>
+</tr>
+<tr>
+<td>vehicle</td>
+<td><span style="display:inline-block;width:1em;height:1em;background:#C66B63;border:1px solid #999;vertical-align:middle"></span> <code>C66B63</code></td>
+<td>vegetation</td>
+<td><span style="display:inline-block;width:1em;height:1em;background:#509650;border:1px solid #999;vertical-align:middle"></span> <code>509650</code></td>
+</tr>
+<tr>
+<td>ground</td>
+<td><span style="display:inline-block;width:1em;height:1em;background:#707070;border:1px solid #999;vertical-align:middle"></span> <code>707070</code></td>
+<td>building</td>
+<td><span style="display:inline-block;width:1em;height:1em;background:#8798AD;border:1px solid #999;vertical-align:middle"></span> <code>8798AD</code></td>
+</tr>
+<tr>
+<td>wall</td>
+<td><span style="display:inline-block;width:1em;height:1em;background:#A9B6C6;border:1px solid #999;vertical-align:middle"></span> <code>A9B6C6</code></td>
+<td>infrastructure</td>
+<td><span style="display:inline-block;width:1em;height:1em;background:#EB871E;border:1px solid #999;vertical-align:middle"></span> <code>EB871E</code></td>
+</tr>
+<tr>
+<td>ceiling</td>
+<td><span style="display:inline-block;width:1em;height:1em;background:#BBA2DC;border:1px solid #999;vertical-align:middle"></span> <code>BBA2DC</code></td>
+<td>window</td>
+<td><span style="display:inline-block;width:1em;height:1em;background:#56C8D8;border:1px solid #999;vertical-align:middle"></span> <code>56C8D8</code></td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 6. Proxy video의 category palette. Ground는 실내 바닥과 실외 도로를 모두 포함한다. (source: MUNDO, Table 6)</em></p>
+<p>색은 category를 나타낼 뿐 개별 물체(instance)를 구분하지 않아서 책상, 의자, 모니터는 대부분 같은 <code>object</code> 색으로 그려진다. 논문은 이렇게 하면 "무엇이 어디 있는지"만 정하는 범용 proxy 표현이 된다고 설명한다. 생김새는 context view에서 얻고 매 frame의 배치, 움직임, camera 경로는 proxy video가 정한다.</p>
+<h3 id="62-renderer-architecture">6.2 Renderer architecture<a class="headerlink" href="#62-renderer-architecture" title="Permanent link">¶</a></h3>
+<p>Renderer는 사전학습된 video diffusion transformer를 fine-tune한 모델로, 바탕은 MiniMax H3 Ref2VA다. 입력은 세 경로로 들어간다.</p>
+<ol>
+<li><strong>Pixel 수준 token:</strong> Video VAE가 proxy video와 context view를 encoding하고 이 token을 noisy target token 뒤에 이어 붙인다. 그래서 모든 transformer block이 셋을 함께 attention한다.</li>
+<li><strong>Semantic guidance:</strong> Context view와 일부 proxy frame을 text prompt <span class="arithmatex">\(y\)</span>와 함께 multimodal text encoder에 넣어 pixel 수준 token에 의미 정보를 더한다.</li>
+<li><strong>새로 넣은 물체:</strong> Robot처럼 원래 장면에 없던 물체는 context view에 나올 수 없으므로, 그 물체의 reference image를 context view와 같은 방식으로 넣는다.</li>
+</ol>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/11_renderer.png" data-desc-position="bottom"><img alt="Proxy video와 context view를 video VAE token으로 만들어 noisy target과 joint attention하는 renderer 구조" src="../../assets/mundo/11_renderer.png" width="860"></a>
+<br>
+<figcaption>Renderer 구조 (발표 자료)</figcaption>
+</figure>
+<h3 id="63-inference">6.3 학습과 inference 설정<a class="headerlink" href="#63-inference" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>설정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base model</td>
+<td>MiniMax H3 Ref2VA (freeze)</td>
+</tr>
+<tr>
+<td>학습 parameter</td>
+<td>모든 transformer block의 attention과 MLP에 rank 128 LoRA</td>
+</tr>
+<tr>
+<td>학습 목표</td>
+<td>Flow matching. 학습 데이터에 audio가 없어 video만 학습</td>
+</tr>
+<tr>
+<td>Clip</td>
+<td>124 frame, 640×480, context view 최대 12장</td>
+</tr>
+<tr>
+<td>Optimizer</td>
+<td>AdamW, learning rate 5×10⁻⁵, 3K iteration</td>
+</tr>
+<tr>
+<td>학습 자원</td>
+<td>A100 56장, 4-way tensor parallelism, 4-step gradient accumulation (effective batch 56)</td>
+</tr>
+<tr>
+<td>Inference</td>
+<td>32 denoising step, classifier-free guidance 없음</td>
+</tr>
+<tr>
+<td>Text prompt</td>
+<td>Qwen3-VL-8B가 context view와 proxy video에 보이는 물체를 보고 장면 설명을 씀</td>
+</tr>
+<tr>
+<td>속도</td>
+<td>A100 8장(tensor parallel)으로 124 frame video 하나에 약 2분</td>
+</tr>
+</tbody>
+</table>
+<h3 id="64-training-data">6.4 Training data<a class="headerlink" href="#64-training-data" title="Permanent link">¶</a></h3>
+<p>Renderer를 학습하려면 영상, frame 단위로 맞춘 proxy video, 같은 장면의 context view가 한 세트로 필요하다. Renderer는 proxy를 frame 단위로만 보므로 완전한 3D proxy world가 없어도 frame마다 proxy를 그릴 수만 있으면 된다. 3D box annotation이든 물체 pose 추적 결과든 simulator state든 상관없다. 덕분에 장면 종류, camera 움직임, 상호작용이 서로 다른 source를 섞을 수 있다.</p>
+<table>
+<thead>
+<tr>
+<th>종류</th>
+<th>Source</th>
+<th>Proxy와 context view를 만드는 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>실내</td>
+<td>ARKitScenes, ADT</td>
+<td>Box annotation으로 proxy를 그림. ARKitScenes는 scene mesh에서 방 layout을, ADT는 depth에서 surface를 복원</td>
+</tr>
+<tr>
+<td>주행</td>
+<td>Argoverse</td>
+<td>Height map에서 ground 복원. Context view는 다른 camera의 frame</td>
+</tr>
+<tr>
+<td>손-물체 상호작용</td>
+<td>HOT3D, DexYCB</td>
+<td>추적한 물체 pose로 proxy를 그림. DexYCB는 다른 camera의 frame을 context view로 씀</td>
+</tr>
+<tr>
+<td>물체 중심 촬영</td>
+<td>Objectron</td>
+<td>물체 box annotation</td>
+</tr>
+<tr>
+<td>게임</td>
+<td>GTA V gameplay</td>
+<td>Code World Model의 기존 proxy video를 MUNDO palette로 변환</td>
+</tr>
+<tr>
+<td>합성</td>
+<td>ProcTHOR</td>
+<td>Simulator state에서 proxy를 그림. Camera 경로, 물체 상호작용(열기, 던지기, 자르기), camera orbit, bullet time, reference image로 넣은 새 물체, 세밀한 형상의 proxy를 직접 설계</td>
+</tr>
+</tbody>
+</table>
+<p>모두 합쳐 8개 source에서 약 4만 pair다. 이 데이터는 renderer 학습에만 쓰고 agentic reconstruction에는 쓰지 않는다. 물체를 여러 개 넣은 clip으로는 각 물체를 자기 reference image와 맞추는 법을 학습한다.</p>
+<p>학습과 inference의 proxy는 정확히 같은 방식으로 그린다. Renderer 입장에서는 agent가 만든 world도 학습 때 본 annotation 데이터와 같은 모습으로 보인다.</p>
+<h3 id="65-long-video-inference">6.5 Long video inference<a class="headerlink" href="#65-long-video-inference" title="Permanent link">¶</a></h3>
+<p>Renderer는 한 번에 124 frame까지 만든다. 3D proxy world가 고정되어 있으니 proxy video와 camera 경로는 전체 길이로 한 번만 그려 두고 renderer는 124 frame chunk로 나눠 처리한다(Code World Model의 방식을 따름).</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/12_long_video_chunks.png" data-desc-position="bottom"><img alt="124 frame chunk를 34 frame씩 겹쳐 이어 붙이는 long video inference" src="../../assets/mundo/12_long_video_chunks.png" width="620"></a>
+<br>
+<figcaption>Figure 7</figcaption>
+</figure>
+<p>Chunk는 34 frame씩 겹치므로 새 chunk마다 90 frame씩 앞으로 간다. 앞 chunk가 생성한 마지막 34 frame이 다음 chunk의 시작 context가 된다. Context view는 chunk마다 따로 고른다. 그 구간이 지나가는 장면을 가장 잘 담은 view를 넣으므로 renderer는 항상 필요한 외관을 볼 수 있다.</p>
+<h2 id="7-experiments">7. Experiments<a class="headerlink" href="#7-experiments" title="Permanent link">¶</a></h2>
+<h3 id="71-proxy-reconstruction">7.1 Proxy Reconstruction<a class="headerlink" href="#71-proxy-reconstruction" title="Permanent link">¶</a></h3>
+<p><strong>Setup.</strong> CA-1M 장면 10개와 ADT sequence 6개에서 복원한 3D box의 정확도를 잰다. Boxer의 평가 방식을 따라 장면 단위로, category와 상관없이(class-agnostic) 예측 box와 정답 box를 3D IoU로 1:1 대응시킨 뒤 IoU 0.25와 0.5에서 F1을 계산한다. 벽 같은 구조물은 평가에서 뺀다. 모든 방법이 같은 frame과 dataset의 정답 camera pose, depth를 쓴다. Agent가 stochastic하므로 MUNDO는 세 번 돌린 평균과 표준편차를 보고한다.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: center;">CA-1M F1@25</th>
+<th style="text-align: center;">CA-1M F1@50</th>
+<th style="text-align: center;">ADT F1@25</th>
+<th style="text-align: center;">ADT F1@50</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SpatialLM</td>
+<td style="text-align: center;">7.1</td>
+<td style="text-align: center;">2.9</td>
+<td style="text-align: center;">10.9</td>
+<td style="text-align: center;">7.9</td>
+</tr>
+<tr>
+<td>CuTR</td>
+<td style="text-align: center;">32.3</td>
+<td style="text-align: center;">19.1</td>
+<td style="text-align: center;">27.3</td>
+<td style="text-align: center;">12.6</td>
+</tr>
+<tr>
+<td>Boxer</td>
+<td style="text-align: center;">41.0</td>
+<td style="text-align: center;">21.2</td>
+<td style="text-align: center;">35.5</td>
+<td style="text-align: center;">19.7</td>
+</tr>
+<tr>
+<td><strong>MUNDO</strong></td>
+<td style="text-align: center;"><strong>51.3 ± 0.6</strong></td>
+<td style="text-align: center;"><strong>27.1 ± 0.7</strong></td>
+<td style="text-align: center;"><strong>39.3 ± 0.6</strong></td>
+<td style="text-align: center;"><strong>20.9 ± 0.8</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 1. 3D proxy world reconstruction, scene-level class-agnostic F1 (%). (source: MUNDO, Table 1)</em></p>
+<p><strong>Results.</strong> MUNDO는 두 dataset, 두 IoU 기준 모두에서 가장 높다. CA-1M에서 Boxer보다 F1@25가 10.3, F1@50이 5.9 높아 상대적으로 각각 25%, 28% 개선이다. 논문은 이 차이의 주된 원인을 agent의 시각적 추론, 즉 중복 후보를 합치고 가짜 후보를 지운 데서 찾는다(7.4절).</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/13_recon_qual.jpg" data-desc-position="bottom"><img alt="CA-1M 세 장면에서 SpatialLM, CuTR, Boxer, MUNDO의 box 비교" src="../../assets/mundo/13_recon_qual.jpg" width="860"></a>
+<br>
+<figcaption>Figure 8. 초록은 정답과 IoU 0.25로 맞은 box, 노랑은 중복이거나 가짜인 box, 흰색은 정답 box</figcaption>
+</figure>
+<p>SpatialLM과 CuTR는 물체를 대부분 놓치고 Boxer는 대부분 찾지만 노란 box가 많다. MUNDO는 물체마다 box가 하나씩 남아 정답과 가장 비슷하다.</p>
+<h3 id="72-camera-controlled-video-generation">7.2 Camera-Controlled Video Generation<a class="headerlink" href="#72-camera-controlled-video-generation" title="Permanent link">¶</a></h3>
+<p><strong>Setup.</strong> Spatial exploration을 camera-controlled video 생성으로 평가한다. Pose가 있는 context view 몇 장을 주고 정해진 target camera 경로를 따라 실제 촬영 영상과 같은 장면을 만들 수 있는지 본다.</p>
+<ul>
+<li><strong>데이터:</strong> ScanNet++와 Tanks and Temples(T&amp;T)에서 10 sequence씩 20장면, 실내와 실외를 모두 포함한다. Context view는 ScanNet++ 9장, T&amp;T 8장이다.</li>
+<li><strong>입력:</strong> MUNDO는 정답 depth 대신 π³로 추정한 depth로 proxy world를 복원한다.</li>
+<li><strong>지표:</strong> 정답 frame과의 일치도는 PSNR, SSIM, LPIPS, 화질은 FID로 잰다. 모든 frame을 512×384로 줄이고 경로상 같은 상대 시각의 frame끼리 비교한다. 시작 view로 주는 첫 frame은 뺀다.</li>
+<li><strong>Baseline:</strong> 각자 원래 입력 방식대로 넣는다. SEVA, Gen3C, FrameCrafter는 pose가 있는 context view와 target camera를, AnySplat은 context view로 복원한 3DGS를 target camera에서 rendering한다. TrajectoryCrafter와 Holo4D는 source video를 받는데 Holo4D에는 context view보다 촘촘한 실제 촬영 clip을 준다. Camera 입력이 없는 FramePack과 MiniMax H3는 context view를 visual reference로, camera 움직임을 text로 받는다. Code Video Model은 MUNDO와 같은 proxy video와 context view를 학습 없이 frozen MiniMax H3에 넣는다.</li>
+</ul>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">ScanNet++</label><label for="__tabbed_1_2">Tanks and Temples</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: center;">PSNR ↑</th>
+<th style="text-align: center;">SSIM ↑</th>
+<th style="text-align: center;">LPIPS ↓</th>
+<th style="text-align: center;">FID ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FramePack</td>
+<td style="text-align: center;">9.11</td>
+<td style="text-align: center;">0.426</td>
+<td style="text-align: center;">0.669</td>
+<td style="text-align: center;">141.9</td>
+</tr>
+<tr>
+<td>MiniMax H3</td>
+<td style="text-align: center;">9.64</td>
+<td style="text-align: center;">0.445</td>
+<td style="text-align: center;">0.655</td>
+<td style="text-align: center;">113.5</td>
+</tr>
+<tr>
+<td>Code Video Model</td>
+<td style="text-align: center;">9.74</td>
+<td style="text-align: center;">0.425</td>
+<td style="text-align: center;">0.656</td>
+<td style="text-align: center;">108.4</td>
+</tr>
+<tr>
+<td>AnySplat</td>
+<td style="text-align: center;">11.59</td>
+<td style="text-align: center;">0.480</td>
+<td style="text-align: center;">0.586</td>
+<td style="text-align: center;">190.4</td>
+</tr>
+<tr>
+<td>TrajectoryCrafter</td>
+<td style="text-align: center;">10.63</td>
+<td style="text-align: center;">0.486</td>
+<td style="text-align: center;">0.649</td>
+<td style="text-align: center;">159.9</td>
+</tr>
+<tr>
+<td>Holo4D</td>
+<td style="text-align: center;">12.04</td>
+<td style="text-align: center;">0.543</td>
+<td style="text-align: center;">0.551</td>
+<td style="text-align: center;">136.2</td>
+</tr>
+<tr>
+<td>SEVA</td>
+<td style="text-align: center;">15.15</td>
+<td style="text-align: center;">0.606</td>
+<td style="text-align: center;">0.418</td>
+<td style="text-align: center;">72.8</td>
+</tr>
+<tr>
+<td>Gen3C</td>
+<td style="text-align: center;">14.74</td>
+<td style="text-align: center;">0.603</td>
+<td style="text-align: center;">0.486</td>
+<td style="text-align: center;">124.4</td>
+</tr>
+<tr>
+<td>FrameCrafter</td>
+<td style="text-align: center;">14.35</td>
+<td style="text-align: center;">0.587</td>
+<td style="text-align: center;">0.459</td>
+<td style="text-align: center;">82.4</td>
+</tr>
+<tr>
+<td><strong>MUNDO</strong></td>
+<td style="text-align: center;"><strong>15.91</strong></td>
+<td style="text-align: center;"><strong>0.622</strong></td>
+<td style="text-align: center;"><strong>0.404</strong></td>
+<td style="text-align: center;"><strong>63.3</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: center;">PSNR ↑</th>
+<th style="text-align: center;">SSIM ↑</th>
+<th style="text-align: center;">LPIPS ↓</th>
+<th style="text-align: center;">FID ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FramePack</td>
+<td style="text-align: center;">10.65</td>
+<td style="text-align: center;">0.234</td>
+<td style="text-align: center;">0.645</td>
+<td style="text-align: center;">131.5</td>
+</tr>
+<tr>
+<td>MiniMax H3</td>
+<td style="text-align: center;">11.58</td>
+<td style="text-align: center;">0.265</td>
+<td style="text-align: center;">0.632</td>
+<td style="text-align: center;">96.5</td>
+</tr>
+<tr>
+<td>Code Video Model</td>
+<td style="text-align: center;">11.68</td>
+<td style="text-align: center;">0.267</td>
+<td style="text-align: center;">0.625</td>
+<td style="text-align: center;">89.1</td>
+</tr>
+<tr>
+<td>AnySplat</td>
+<td style="text-align: center;">11.17</td>
+<td style="text-align: center;">0.266</td>
+<td style="text-align: center;">0.595</td>
+<td style="text-align: center;">154.5</td>
+</tr>
+<tr>
+<td>TrajectoryCrafter</td>
+<td style="text-align: center;">12.33</td>
+<td style="text-align: center;">0.323</td>
+<td style="text-align: center;">0.625</td>
+<td style="text-align: center;">139.0</td>
+</tr>
+<tr>
+<td>Holo4D</td>
+<td style="text-align: center;">13.74</td>
+<td style="text-align: center;">0.346</td>
+<td style="text-align: center;">0.541</td>
+<td style="text-align: center;">92.0</td>
+</tr>
+<tr>
+<td>SEVA</td>
+<td style="text-align: center;">13.94</td>
+<td style="text-align: center;">0.356</td>
+<td style="text-align: center;">0.455</td>
+<td style="text-align: center;">58.3</td>
+</tr>
+<tr>
+<td>Gen3C</td>
+<td style="text-align: center;">14.51</td>
+<td style="text-align: center;">0.383</td>
+<td style="text-align: center;">0.481</td>
+<td style="text-align: center;">89.4</td>
+</tr>
+<tr>
+<td>FrameCrafter</td>
+<td style="text-align: center;">14.91</td>
+<td style="text-align: center;">0.375</td>
+<td style="text-align: center;"><strong>0.450</strong></td>
+<td style="text-align: center;">57.8</td>
+</tr>
+<tr>
+<td><strong>MUNDO</strong></td>
+<td style="text-align: center;"><strong>15.41</strong></td>
+<td style="text-align: center;"><strong>0.384</strong></td>
+<td style="text-align: center;">0.451</td>
+<td style="text-align: center;"><strong>54.0</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p><em>Table 2. Camera-controlled video generation. (source: MUNDO, Table 2)</em></p>
+<p><strong>Results.</strong> MUNDO는 두 dataset의 거의 모든 지표에서 가장 좋고 T&amp;T의 LPIPS만 FrameCrafter가 0.001 앞선다. Code Video Model은 같은 proxy video를 받는데도 PSNR이 9.74, 11.68에 그친다. 저자들은 학습 없이 쓰면 target camera 경로를 따라가지 못하고 context view와도 어긋난다고 지적한다.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/14_camera_control_qual.jpg" data-desc-position="bottom"><img alt="Camera-controlled video 생성 정성 비교" src="../../assets/mundo/14_camera_control_qual.jpg" width="880"></a>
+<br>
+<figcaption>Figure 3. 각 줄은 context view 세 장과 target view. 빨간 박스는 baseline이 틀린 부분</figcaption>
+</figure>
+<p>지표가 좋은 편인 FrameCrafter와 SEVA도 전체 구조는 맞지만 물체 모양을 바꾸거나 엉뚱한 곳에 둔다(예: 강당 좌석). MUNDO가 target 시점을 따르면서 장면 내용을 유지하는 것은, 논문 설명으로는 proxy frame이 매 target frame의 시점과 배치를 정해 주기 때문이다.</p>
+<p>Appendix의 Table 7은 모든 방법에 context view를 1장, 3장, 전부 주고 비교한다. 여기서는 MUNDO도 view를 줄인 만큼만 써서 복원하고 rendering한다. MUNDO는 모든 설정에서 가장 좋거나 비슷하고 view가 늘수록 꾸준히 좋아진다. 다만 ScanNet++ 1장(Gen3C 11.85 vs MUNDO 11.69)과 T&amp;T 3장(Gen3C 14.03 vs MUNDO 13.89)의 PSNR처럼 Gen3C가 조금 앞서는 칸도 있다.</p>
+<h3 id="73-physical-interaction">7.3 Physical Interaction<a class="headerlink" href="#73-physical-interaction" title="Permanent link">¶</a></h3>
+<p><strong>Setup.</strong> PhysGen3D의 평가 방식을 따라 실제 장면과 생성 장면에서 상호작용 scenario 20개를 만들었다. 종류는 떨어뜨리기, 미끄러지기, 충돌, 던지기, 중력 변경 다섯 가지다. 각 scenario는 움직일 물체와 초기 속도, 마찰·반발계수·중력을 모두 지정한다. 이렇게 지정하면 중력 변경처럼 촬영할 수 없는 조건에서도 움직임이 하나로 정해지므로, physics engine이 계산한 rigid-body dynamics 결과를 정답으로 쓴다.</p>
+<p>평가에서는 생성 영상을 simulation 정답과 맞춰 보고 VLM judge에게도 채점을 맡긴다.</p>
+<ul>
+<li><strong>지정한 움직임을 따르는가:</strong> 생성 영상에서 움직이는 물체는 SAM 2로 추적한다. 이때 첫 frame의 simulation box를 prompt로 준다. 1/8초마다 simulation mask와 bounding box IoU를 잰다(trajectory IoU). 첫 frame 대비 중심 이동량의 pixel 차이는 trajectory error다. 모든 영상은 512×384로 맞춘다.</li>
+<li><strong>물리적으로 그럴듯한가:</strong> Simulation을 보지 않는 VLM judge(Qwen3-VL-32B)가 physical realism, photorealism, semantic consistency를 0–1로 채점한다. Judge는 입력 이미지, instruction, 모든 방법에서 같은 시각에 뽑은 frame 10장을 받는다.</li>
+</ul>
+<details class="note">
+<summary>VLM judge prompt (Appendix C.3)</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>You are evaluating a generated video. The first image is the original input
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>image. The next 10 images are frames evenly sampled, in temporal order, from
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>the first &lt;window&gt; seconds of the generated video. The video should follow
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>this instruction: "&lt;instruction&gt;"
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>Evaluate the video on three criteria, each scored from 0 to 1 (1 is best):
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>- Physical realism: how realistically the video follows physical rules and
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>  whether it represents real physical properties such as gravity, inertia,
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>  collision response, elasticity and friction. Penalize videos in which the
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>  described motion does not happen or the scene stays completely still.
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>- Photorealism: the overall visual quality of the video, including visual
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>  artifacts, discontinuities, objects that deform, duplicate or disappear,
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>  and how accurately it replicates light, shadow, texture and materials.
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>- Semantic consistency: how well the content of the video matches the
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>  intended meaning of the instruction, while staying the same scene with the
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>  same objects as the input image.
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>First write the concrete evidence you see in the frames for each criterion
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>(what moves, how it moves, any violation or artifact). Then give the scores.
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>Answer only with JSON:
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>{"evidence": {"physical_realism": "...", "photorealism": "...",
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>"semantic_consistency": "..."}, "physical_realism": &lt;0-1&gt;,
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>"photorealism": &lt;0-1&gt;, "semantic_consistency": &lt;0-1&gt;}
+</code></pre></div>
+</details>
+<p>Baseline으로는 text로만 지시받는 video model(MiniMax H3, Wan2.2 I2V-A14B)과 PhysGen3D를 쓴다. PhysGen3D는 같은 물체와 조건으로 자체 simulation을 돌린다. MUNDO의 simulation 결과를 받아 그리는 controllable model도 비교한다. 이 model들은 depth video(Wan2.2-Fun A14B), 움직이는 물체의 optical flow(Go-with-the-Flow), proxy video 자체(Code Video Model)를 condition으로 받는다. 같은 simulation을 공유하므로, 이들과의 비교는 simulation을 얼마나 충실히 그리는지만 따로 떼어 본다.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Condition</th>
+<th style="text-align: center;">Traj. IoU ↑</th>
+<th style="text-align: center;">Traj. Err. ↓</th>
+<th style="text-align: center;">Phys. ↑</th>
+<th style="text-align: center;">Photo. ↑</th>
+<th style="text-align: center;">Sem. ↑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MiniMax H3</td>
+<td>text</td>
+<td style="text-align: center;">0.29</td>
+<td style="text-align: center;">93.9</td>
+<td style="text-align: center;">0.39</td>
+<td style="text-align: center;"><strong>0.91</strong></td>
+<td style="text-align: center;">0.44</td>
+</tr>
+<tr>
+<td>Wan2.2 I2V-A14B</td>
+<td>text</td>
+<td style="text-align: center;">0.21</td>
+<td style="text-align: center;">107.0</td>
+<td style="text-align: center;">0.49</td>
+<td style="text-align: center;">0.83</td>
+<td style="text-align: center;">0.56</td>
+</tr>
+<tr>
+<td>PhysGen3D</td>
+<td>params.</td>
+<td style="text-align: center;">0.32</td>
+<td style="text-align: center;">82.9</td>
+<td style="text-align: center;">0.50</td>
+<td style="text-align: center;">0.75</td>
+<td style="text-align: center;">0.58</td>
+</tr>
+<tr>
+<td>Go-with-the-Flow</td>
+<td>sim. flow</td>
+<td style="text-align: center;">0.51</td>
+<td style="text-align: center;">34.8</td>
+<td style="text-align: center;">0.66</td>
+<td style="text-align: center;">0.77</td>
+<td style="text-align: center;">0.75</td>
+</tr>
+<tr>
+<td>Wan2.2-Fun A14B</td>
+<td>sim. depth</td>
+<td style="text-align: center;">0.78</td>
+<td style="text-align: center;">19.3</td>
+<td style="text-align: center;">0.66</td>
+<td style="text-align: center;">0.84</td>
+<td style="text-align: center;">0.75</td>
+</tr>
+<tr>
+<td>Code Video Model</td>
+<td>sim. proxy</td>
+<td style="text-align: center;">0.57</td>
+<td style="text-align: center;">31.0</td>
+<td style="text-align: center;">0.70</td>
+<td style="text-align: center;">0.90</td>
+<td style="text-align: center;">0.77</td>
+</tr>
+<tr>
+<td><strong>MUNDO</strong></td>
+<td>sim. proxy</td>
+<td style="text-align: center;"><strong>0.83</strong></td>
+<td style="text-align: center;"><strong>12.7</strong></td>
+<td style="text-align: center;"><strong>0.75</strong></td>
+<td style="text-align: center;"><strong>0.91</strong></td>
+<td style="text-align: center;"><strong>0.81</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 3. Physics-grounded video generation. Trajectory error는 pixel 단위. (source: MUNDO, Table 3)</em></p>
+<p><strong>Results.</strong> MUNDO는 trajectory IoU 0.83, error 12.7 pixel로 simulation을 가장 충실히 따른다. Physical realism과 semantic consistency도 가장 높고 photorealism은 MiniMax H3와 같은 0.91이다. Text 기반 model은 영상은 보기 좋지만 trajectory IoU가 0.3도 안 된다. Controllable model들은 MUNDO의 simulation 덕분에 IoU 0.51–0.78까지 오르고 physical realism에서 가장 강한 baseline이 된다. 하지만 같은 proxy video를 받는 Code Video Model도 0.57에 그친다.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/15_physics_qual.jpg" data-desc-position="bottom"><img alt="책상에서 상자를 밀어 떨어뜨리기, 의자를 쓰레기통 쪽으로 굴리기 정성 비교" src="../../assets/mundo/15_physics_qual.jpg" width="880"></a>
+<br>
+<figcaption>Figure 4. 각 상호작용의 첫 열이 simulation이고 시간은 아래로 흐른다. 주황 윤곽은 simulation의 물체 위치</figcaption>
+</figure>
+<p>Text 기반 model에서는 밀린 상자가 이미 바닥에 있어야 할 때도 책상 위에 있고, 의자는 굴러가지 않고 넘어진다. PhysGen3D는 사진 한 장으로 물체의 3D 형상을 만들어야 해서 안 보이는 면을 지어내고 물체가 움직이면 모양이 일그러진다. 주황 윤곽을 따라가는 MUNDO와 달리 Code Video Model은 윤곽을 벗어난다.</p>
+<h3 id="74-ablation-studies">7.4 Ablation Studies<a class="headerlink" href="#74-ablation-studies" title="Permanent link">¶</a></h3>
+<p><strong>Agentic reconstruction.</strong> CA-1M에서 Boxer에 agent의 각 단계를 차례로 더해 본다.</p>
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th style="text-align: center;">F1@25 ↑</th>
+<th style="text-align: center;">F1@50 ↑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boxer</td>
+<td style="text-align: center;">41.0</td>
+<td style="text-align: center;">21.2</td>
+</tr>
+<tr>
+<td>+ Agent-identified categories</td>
+<td style="text-align: center;">43.6 ± 0.3</td>
+<td style="text-align: center;">24.3 ± 0.7</td>
+</tr>
+<tr>
+<td>+ Composition</td>
+<td style="text-align: center;">50.0 ± 0.5</td>
+<td style="text-align: center;">26.9 ± 0.6</td>
+</tr>
+<tr>
+<td>+ Refinement (Ours)</td>
+<td style="text-align: center;"><strong>51.3 ± 0.6</strong></td>
+<td style="text-align: center;">27.1 ± 0.7</td>
+</tr>
+<tr>
+<td>w/ GPT-5.6 Sol</td>
+<td style="text-align: center;">43.5 ± 0.6</td>
+<td style="text-align: center;">21.6 ± 0.4</td>
+</tr>
+<tr>
+<td>w/ Claude Opus 5.5</td>
+<td style="text-align: center;">50.5 ± 0.4</td>
+<td style="text-align: center;"><strong>27.5 ± 0.7</strong></td>
+</tr>
+<tr>
+<td>w/ π³ cameras and depth</td>
+<td style="text-align: center;">49.8 ± 0.1</td>
+<td style="text-align: center;">23.9 ± 0.6</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 4. Proxy world reconstruction ablation on CA-1M. 위는 단계 추가, 아래는 agent model과 입력 geometry 교체. (source: MUNDO, Table 4)</em></p>
+<ul>
+<li>Agent가 찾은 category로 detector를 돌리기만 해도 41.0에서 43.6이 된다.</li>
+<li>Agent가 후보를 조합하는 단계에서 가장 크게 오른다(43.6 → 50.0). 이 단계에서 agent는 물체를 찾고, SAM 3로 후보를 보완하고, 무엇을 남기고 합치고 지울지 시각적으로 추론한다.</li>
+<li>Render-and-compare refinement를 더하면 51.3이 된다.</li>
+<li>Proposal과 tool은 고정하고 agent model만 바꾸면, Claude Opus 5.5는 50.5로 기본 agent인 GPT-6 Astra와 비슷하다. 논문은 이 결과를 두고 MUNDO가 특정 agent model에 묶여 있지 않다고 해석한다. 이전 세대인 GPT-5.6 Sol은 43.5다. 저자들은 이 차이를 들어 agent가 발전하면 reconstruction도 더 좋아질 수 있다고 한다.</li>
+<li>정답 camera와 depth 대신 RGB만으로 π³가 추정한 값을 써도 49.8로, 정답 depth를 쓰는 모든 baseline보다 높다.</li>
+</ul>
+<p><strong>Proxy video.</strong> 같은 초기값에서 renderer 두 개를 A100 16장, 3K iteration으로 따로 학습해 비교한다. 하나는 proxy video를 쓰고 다른 하나는 proxy video 대신 camera(각 context view와 target frame의 pose)를 embedding으로 바꿔 context view와 video latent에 넣는다. 나머지 설정은 모두 같다.</p>
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th style="text-align: center;">PSNR ↑</th>
+<th style="text-align: center;">SSIM ↑</th>
+<th style="text-align: center;">LPIPS ↓</th>
+<th style="text-align: center;">FID ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>w/o proxy video</td>
+<td style="text-align: center;">11.64</td>
+<td style="text-align: center;">0.269</td>
+<td style="text-align: center;">0.630</td>
+<td style="text-align: center;">101.1</td>
+</tr>
+<tr>
+<td>w/ proxy video</td>
+<td style="text-align: center;"><strong>15.14</strong></td>
+<td style="text-align: center;"><strong>0.374</strong></td>
+<td style="text-align: center;"><strong>0.458</strong></td>
+<td style="text-align: center;"><strong>54.4</strong></td>
+</tr>
+<tr>
+<td>1 context view</td>
+<td style="text-align: center;">13.73</td>
+<td style="text-align: center;">0.347</td>
+<td style="text-align: center;">0.512</td>
+<td style="text-align: center;">90.4</td>
+</tr>
+<tr>
+<td>3 context views</td>
+<td style="text-align: center;">15.11</td>
+<td style="text-align: center;">0.380</td>
+<td style="text-align: center;">0.458</td>
+<td style="text-align: center;">58.9</td>
+</tr>
+<tr>
+<td>8 context views</td>
+<td style="text-align: center;"><strong>15.41</strong></td>
+<td style="text-align: center;"><strong>0.384</strong></td>
+<td style="text-align: center;"><strong>0.451</strong></td>
+<td style="text-align: center;"><strong>54.0</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 5. Proxy-conditioned rendering ablation on Tanks and Temples. 위는 proxy video 유무, 아래는 renderer에 주는 context view 수. (source: MUNDO, Table 5)</em></p>
+<p>Proxy video를 빼면 모든 지표가 크게 나빠지고 PSNR은 15.14에서 11.64로 떨어진다. Proxy video가 매 target frame의 geometric layout을 주니 renderer가 target 시점을 잡고 장면 내용을 제자리에 놓을 수 있다. Renderer에 주는 context view를 늘리면 장면에 대한 증거가 많아져서 정답에 꾸준히 가까워진다.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/16_render_ablation.jpg" data-desc-position="bottom"><img alt="Proxy video 유무와 context view 수에 따른 rendering 결과" src="../../assets/mundo/16_render_ablation.jpg" width="760"></a>
+<br>
+<figcaption>Figure 5</figcaption>
+</figure>
+<p><strong>Reconstruction 품질과 rendering 품질.</strong> Table 4의 variant마다 복원한 world를 같은 renderer로 그려서 reconstruction F1과 rendering PSNR을 함께 놓았다. 평가에 쓴 CA-1M 장면은 renderer 학습 데이터에서 뺐다.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/17_recon_vs_render.png" data-desc-position="bottom"><img alt="Reconstruction F1@25와 rendering PSNR의 관계" src="../../assets/mundo/17_recon_vs_render.png" width="560"></a>
+<br>
+<figcaption>Figure 6</figcaption>
+</figure>
+<p>Reconstruction 단계를 더할 때도, agent model을 바꿀 때도 F1이 오르면 PSNR이 오른다. 예를 들어 agent를 GPT-5.6 Sol에서 GPT-6 Astra로 바꾸면 PSNR이 14.70 dB에서 16.65 dB가 된다. 더 정확한 proxy world가 rendering에 더 정확한 layout을 주기 때문이다. 저자들은 이 관계를 근거로 agent model이나 3D reconstruction이 발전하면 MUNDO도 함께 좋아질 것이라고 내다본다.</p>
+<h2 id="8-applications">8. Applications<a class="headerlink" href="#8-applications" title="Permanent link">¶</a></h2>
+<p>MUNDO의 모든 영상은 명시적이고 편집 가능한 3D proxy world에서 나온다. 이 proxy world를 활용한 응용을 논문은 여러 가지 보여 준다. 영상은 <a href="https://mundo-world-model.github.io/">project page</a>에서 볼 수 있다.</p>
+<h3 id="81">8.1 물리 속성 제어<a class="headerlink" href="#81" title="Permanent link">¶</a></h3>
+<p>장면과 action에는 손대지 않고 scene program에서 물리 속성 하나만 바꾼다.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/18_property_control.jpg" data-desc-position="bottom"><img alt="중력과 바닥 마찰을 바꿨을 때의 결과" src="../../assets/mundo/18_property_control.jpg" width="860"></a>
+<br>
+<figcaption>Figure 11</figcaption>
+</figure>
+<ul>
+<li><strong>중력:</strong> 달 중력(0.16 g)에서는 책상에서 밀려난 상자가 1.00초에도 아직 공중에 있다. 지구 중력에서는 이미 바닥에 놓여 있을 시각이다.</li>
+<li><strong>마찰:</strong> 바닥 마찰을 0.30에서 0.08로 낮추면 같은 힘으로 민 의자가 0.20 m가 아니라 1.14 m를 미끄러진다.</li>
+</ul>
+<p>이미지 한 장으로 만든 world에서도 같은 제어가 되고 영상 도중에 전역 설정을 바꾸는 것도 가능하다. 모양이 같은 물체에 재질만 다르게 주거나 이미지에 없던 물체를 넣을 수도 있다.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/19_single_image_physics.jpg" data-desc-position="bottom"><img alt="이미지 한 장으로 만든 world에서 중력 끄기, 볼링, 세 가지 재질의 공, 도미노" src="../../assets/mundo/19_single_image_physics.jpg" width="880"></a>
+<br>
+<figcaption>Figure 12</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>장면</th>
+<th>설정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gravity switched off</td>
+<td>1.5초에 중력을 9.81에서 0 m/s²로 바꿔 화물칸 물건들이 떠오름</td>
+</tr>
+<tr>
+<td>Bowling</td>
+<td>이미지에 없던 6.5 kg 볼링공을 7.5 m/s로 굴려 1.53 kg 핀을 쓰러뜨림</td>
+</tr>
+<tr>
+<td>Three materials</td>
+<td>모양이 같은 공 세 개에 반발계수 0.90, 0.76, 0.10과 질량 0.35, 0.60, 6.5 kg을 줌. 빨간 고무공이 가장 높이 튀고 무거운 검은 공은 거의 튀지 않음</td>
+</tr>
+<tr>
+<td>Domino chain</td>
+<td>25 kg, 마찰 0.45인 커다란 slab들이 차례로 넘어짐</td>
+</tr>
+</tbody>
+</table>
+<h3 id="82-spatial-exploration">8.2 Spatial Exploration<a class="headerlink" href="#82-spatial-exploration" title="Permanent link">¶</a></h3>
+<p>입력은 실제 장소 사진 여러 장일 수도, 이미지 한 장이나 그림 한 점일 수도 있다. 다양한 camera 경로에서 context view와 멀리 떨어진 시점까지 일관된 배치와 원래 생김새로 생성한다.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/20_spatial_exploration.jpg" data-desc-position="bottom"><img alt="T&amp;T Auditorium, 침실, 생성 이미지, 고흐의 밤의 카페로 만든 world의 탐색" src="../../assets/mundo/20_spatial_exploration.jpg" width="880"></a>
+<br>
+<figcaption>Figure 13. 위에서부터 T&amp;T Auditorium 사진 9장, 침실 사진 9장, 생성 이미지 한 장, 빈센트 반 고흐의 「밤의 카페」(1888)</figcaption>
+</figure>
+<p>각 줄은 context view, 복원한 3D proxy world(파랑은 context camera, 빨강은 target 경로), 그리고 target camera 네 곳의 proxy frame(위)과 생성 frame(아래)이다.</p>
+<h3 id="83-long-takes">8.3 Long Takes<a class="headerlink" href="#83-long-takes" title="Permanent link">¶</a></h3>
+<p>6.5절의 long video inference로 장면 전체를 지나가는 천 frame 이상의 영상을 만든다.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/21_long_takes.jpg" data-desc-position="bottom"><img alt="주행 영상으로 복원한 거리 1114 frame, 사진으로 복원한 집 574 frame" src="../../assets/mundo/21_long_takes.jpg" width="880"></a>
+<br>
+<figcaption>Figure 14. 아래 막대의 진한 구간이 chunk끼리 겹치는 frame</figcaption>
+</figure>
+<p>위는 주행 영상으로 복원한 거리를 1114 frame(124 + 90×11, chunk 12개)에 걸쳐 따라간다. 아래 574 frame(124 + 90×5, chunk 6개)은 사진으로 복원한 집의 정원에서 거실로 들어간다. Chunk가 바뀌어도 장면이 일관되게 이어진다.</p>
+<h3 id="84-embodied-simulation">8.4 Embodied Simulation<a class="headerlink" href="#84-embodied-simulation" title="Permanent link">¶</a></h3>
+<p>기존 asset library의 simulation-ready robot을 복원한 world에 넣으면 같은 장면, 같은 물리 조건, 같은 task로 여러 embodiment를 비교할 수 있다.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/22_embodied_simulation.jpg" data-desc-position="bottom"><img alt="사무실을 걷는 humanoid와 사족 robot, 캔을 쟁반에 올리는 robot 네 대" src="../../assets/mundo/22_embodied_simulation.jpg" width="860"></a>
+<br>
+<figcaption>Figure 15</figcaption>
+</figure>
+<ul>
+<li><strong>이동:</strong> 사진 9장으로 복원한 사무실에서 humanoid와 사족 robot이 proxy world에 지정한 경로를 걷는다. Humanoid는 pretrained walking policy(Unitree RL GYM)로 경로를 따라간다.</li>
+<li><strong>조작:</strong> 이미지 한 장으로 만든 world에서 Franka Panda, Google Robot, Stretch 3, Galaxea R1 Pro 네 대가 같은 캔을 쟁반에 올린다. 팔 궤적은 inverse kinematics로 풀고 잡기는 contact simulation으로 처리한다.</li>
+</ul>
+<p>실행마다 3인칭 영상, robot 머리나 손목 camera 영상, simulation state(robot base와 캔의 경로, 관절 궤적)가 함께 나온다. 논문은 이 영상과 state를 robot 학습 데이터나 실제 배포 전 행동 비교에 쓸 수 있다고 제안한다.</p>
+<h3 id="85-bullet-time">8.5 Bullet Time<a class="headerlink" href="#85-bullet-time" title="Permanent link">¶</a></h3>
+<p>Bullet time은 한 순간을 멈춘 채 camera만 장면 안을 움직이는 기법이다. 동기화된 camera 몇 대로 찍은 동적 장면이 있으면 MUNDO는 한 순간의 proxy world를 복원해 고정하고 camera를 자유롭게 움직인다.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/23_bullet_time.jpg" data-desc-position="bottom"><img alt="휴대폰 네 대로 찍은 robot 팔, 주행 차량 camera로 찍은 거리, 생성 이미지로 만든 world의 떨어지는 북" src="../../assets/mundo/23_bullet_time.jpg" width="880"></a>
+<br>
+<figcaption>Figure 16</figcaption>
+</figure>
+<p>예시는 휴대폰 네 대로 찍은 robot 팔 두 대, 주행 차량의 camera들로 찍은 거리, 그리고 떨어지는 북이다. 북이 떨어지는 장면은 생성 이미지 한 장으로 만든 world에서 simulation했다. 멈춘 물체는 입력과 먼 시점에서도 위치와 생김새가 유지된다.</p>
+<h3 id="86-dense-3d-tracking">8.6 Dense 3D Tracking<a class="headerlink" href="#86-dense-3d-tracking" title="Permanent link">¶</a></h3>
+<p>MUNDO는 모든 영상을 simulation한 world state에서 그린다. 그래서 tracker를 돌리지 않아도 simulation한 물체 위 모든 점의 3D 궤적이 영상과 함께 나온다.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/mundo/24_dense_3d_tracking.jpg" data-desc-position="bottom"><img alt="생성 영상과 함께 나오는 dense 3D tracking annotation" src="../../assets/mundo/24_dense_3d_tracking.jpg" width="860"></a>
+<br>
+<figcaption>Figure 17</figcaption>
+</figure>
+<p>논문은 장면과 상호작용을 마음대로 구성할 수 있으니 다양하고 long-tail한 dense annotation 데이터를 대량으로 만들어 4D reconstruction이나 3D tracking 모델 학습에 쓸 수 있다고 본다.</p>
+<h2 id="9">9. 결론<a class="headerlink" href="#9" title="Permanent link">¶</a></h2>
+<p>MUNDO는 장면의 context view를 탐색하고 물리적으로 상호작용할 수 있는 world로 바꾼다. World state는 명시적이다. Agent가 실행 가능한 scene program을 복원하고 physics engine이 이를 실행한다. Video model은 결과를 원래 장면의 모습으로 그린다. Proxy world reconstruction과 camera-controlled video 생성에서 기존 방법을 앞서고 생성 영상은 지정한 물리를 따른다.</p>
+<p>저자들은 결과가 특정 장면의 world model을 꼭 end-to-end로 학습할 필요는 없음을 시사한다고 쓴다. 구성 요소들이 scene program과 proxy frame으로만 소통하므로 vision-language model, 3D foundation model, video foundation model이 발전하면 MUNDO도 그 성과를 물려받을 수 있다. 또 외관을 생성으로 처리하면서 물리를 simulation에 맡기면 사실감을 포기하지 않고도 제어 가능한 world model을 만들 수 있다고 주장한다.</p>
+<h2 id="10">10. 한계<a class="headerlink" href="#10" title="Permanent link">¶</a></h2>
+<p>논문이 직접 밝힌 한계는 네 가지다(Appendix G).</p>
+<ul>
+<li><strong>Rigid body와 가정한 parameter:</strong> 지금은 물체를 rigid body로만 simulation한다. 천이나 유체 같은 변형체는 정밀하게 다루기 어렵다. 질량, 마찰, 반발계수는 context view에서 관측되지 않으므로 agent가 그럴듯한 값을 정한다(예: 사과 0.20 kg, 의자 5.0 kg에 마찰 0.3). 관측된 움직임에서 이 값을 추정하는 것은 향후 과제다.</li>
+<li><strong>세밀한 상호작용:</strong> 작은 물체는 복원한 점에 floater가 섞이고 box를 정확히 맞추기 어렵다. 손으로 작은 물체를 다루는 장면(dexterous manipulation)에서는 renderer가 없는 것을 지어내기 쉽다.</li>
+<li><strong>장기 memory:</strong> 장기 memory가 없다. Context view가 정적인 장면은 지켜 주지만 동적인 변화가 오래 이어지거나 가려져 있던 곳이 보이면 디테일이 바뀔 수 있다.</li>
+<li><strong>효율:</strong> 장면 하나를 복원하는 데 수십 분이 걸리고 renderer도 실시간과는 거리가 멀다. Few-step distillation이나 streaming inference가 interactive rendering으로 가는 방향으로 제시된다.</li>
+</ul>
+<h2 id="11_1">11. 마무리<a class="headerlink" href="#11_1" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>구성 요소</th>
+<th>역할</th>
+<th>핵심 설계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proxy world</td>
+<td>장면의 state</td>
+<td>물체마다 category + upright 3D box(중심, 크기, yaw) + 물리 속성, 바닥·벽은 평면. 외관은 기록하지 않음</td>
+</tr>
+<tr>
+<td>Agentic reconstruction</td>
+<td>Context view → 초기 proxy world</td>
+<td>camera·depth(없으면 π³로 추정), agent가 고른 category로 Boxer 후보, SAM 3 보완, agent의 keep·merge·omit·add, render-and-compare + soft-ℓ1 edge fitting, 별도 reviewer</td>
+</tr>
+<tr>
+<td>Scene program</td>
+<td>편집·실행 가능한 world</td>
+<td>JSON에 layout, 물체, 병합·생략 근거, 질량·마찰·반발계수, 시간이 정해진 action</td>
+</tr>
+<tr>
+<td>Physics engine</td>
+<td>Transition <span class="arithmatex">\(f\)</span></td>
+<td>MuJoCo. Layout·정적 물체는 고정 collider, 움직이는 물체는 rigid body. 접촉하는 물체만 세밀한 형상</td>
+</tr>
+<tr>
+<td>Proxy video</td>
+<td>Simulation → rendering interface</td>
+<td>Category별 단색, 조명 없음, 16색 palette. 배치·움직임·camera 경로만 정함</td>
+</tr>
+<tr>
+<td>Renderer</td>
+<td>Proxy video + context view → video</td>
+<td>MiniMax H3 Ref2VA + rank 128 LoRA, joint attention, multimodal text encoder, reference image. 8개 source 약 4만 pair, 124 frame chunk</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_1">참고문헌<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2611.37932">MUNDO: Towards Customizable World Models (arXiv)</a></li>
+<li><a href="https://mundo-world-model.github.io/">MUNDO (Project Page)</a></li>
+<li><a href="https://arxiv.org/abs/2608.25927">Code World Model: Coding Agent as World Brain (arXiv)</a></li>
+<li><a href="https://code-video-model.github.io/tech_report.pdf">Code Video Model (Tech Report)</a></li>
+<li><a href="https://arxiv.org/abs/2609.10540">Programmable World Model (arXiv)</a></li>
+<li><a href="https://arxiv.org/abs/2609.24487">AgentSTAR: Agentic Shape Tracking and Reconstruction from Monocular Videos (arXiv)</a></li>
+<li><a href="https://arxiv.org/abs/2610.01863">LiteReality-Agent: An Agentic System for Interactable 3D Indoor Scene Reconstruction (arXiv)</a></li>
+<li><a href="https://minimax.io/blog/minimax-h3">MiniMax H3 (Blog)</a></li>
+<li><a href="https://arxiv.org/abs/2511.21631">Qwen3-VL Technical Report (arXiv)</a></li>
+<li><a href="https://arxiv.org/abs/2501.03575">Cosmos World Foundation Model Platform for Physical AI (arXiv)</a></li>
+</ul>
+
+  <a href="https://github.com/Pseudo-Lab/hello-world-models/edit/main/docs/review/mundo.md" title="Edit this page" class="md-content__button md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75z"></path></svg>
+  </a>
+
+
+
+  
+  <a href="https://github.com/Pseudo-Lab/hello-world-models/raw/main/docs/review/mundo.md" title="Download source" class="md-content__button md-icon" download="">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 20h14v-2H5m14-9h-4V3H9v6H5l7 7z"></path></svg>
+  </a>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.top", "toc.follow", "search.highlight", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c8b220af.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../javascripts/sidebar-toggle.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": false, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
