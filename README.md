@@ -43,14 +43,14 @@
 | 13 | 2026-07-01 | 유지형 | [Cosmos](https://arxiv.org/abs/2501.03575) (arXiv 2025) | [YouTube](https://youtu.be/V9tw65IKPSE) / [Review](https://pseudo-lab.github.io/hello-world-models/review/cosmos/) |
 | 14 | 2026-10-07 | 유정화 | [Season 1 Review](https://github.com/Pseudo-Lab/hello-world-models/discussions/17)<br>(World Models, Dreamer, JEPA, Genie, Cosmos) | [YouTube](https://youtu.be/8vUMlmboF9w) / [Review](https://pseudo-lab.github.io/hello-world-models/review/season1-review/) |
 | 15 | 2026-10-14 | 유정화 | [DreamerV4](https://arxiv.org/abs/2509.24527) (arXiv 2025)  | [YouTube](https://youtu.be/iT8nkXbD9Ro) / [Review](https://pseudo-lab.github.io/hello-world-models/review/dreamer-v4/) |
-| 16 | 2026-10-21 | 유지형 |  [Qwen-RobotWorld](https://arxiv.org/abs/2606.17030) (arXiv 2026) | [YouTube](https://youtu.be/qPQSTmDSiAc) / Review |
+| 16 | 2026-10-21 | 유지형 |  [Qwen-RobotWorld](https://arxiv.org/abs/2606.17030) (arXiv 2026) | [YouTube](https://youtu.be/qPQSTmDSiAc) / [Review](https://pseudo-lab.github.io/hello-world-models/review/qwen-robotworld/) |
 | 17 | 2026-10-28 | 송용휘 | [World Model for Robot Learning Survey](https://arxiv.org/abs/2605.00080) (arXiv 2026) | [YouTube](https://youtu.be/yyoIG9iJilM) / [Review](https://pseudo-lab.github.io/hello-world-models/review/wm-robot-survey/) |
 | 18 | 2026-11-04 | 허채연 | [Video World Models with Long-term Spatial Memory](https://arxiv.org/abs/2506.05284) (NeurIPS 2025) | [YouTube](https://www.youtube.com/watch?v=Bi75Ug8S_cg ) / Review |
 | 19 | 2026-11-11 | 이우진 | [World Action Models are Zero-shot Policies](https://dreamzero0.github.io/)<br>(arXiv 2026) | [YouTube](https://youtu.be/C_ZT7WAxC14 ) / Review |
 | 20 | 2026-11-18 | 김해람 | [Few-Shot Residual Adaptation of Pretrained Latent World Models](https://arxiv.org/abs/2611.13592)<br>(arXiv 2026) | [YouTube](https://www.youtube.com/watch?v=-2imsIjTkHo&list=PLyP9gclj-bv5Iyw74oNIj47zwbka8MAFz&index=1) / Review |
 | 21 | 2026-11-25 | 김민수 |  | YouTube / Review |
 | 22 | 2026-12-02 | 유정화 |  | YouTube / Review |
-| 23 | 2026-12-09 | 유지형 | [Mundo:Towards Customizable World Models](https://arxiv.org/abs/2611.37932)<br>(arXiv 2026) | YouTube / Review |
+| 23 | 2026-12-09 | 유지형 | [Mundo:Towards Customizable World Models](https://arxiv.org/abs/2611.37932)<br>(arXiv 2026) | YouTube / [Review](https://pseudo-lab.github.io/hello-world-models/review/mundo/) |
 | 24 | 2026-12-16 |  |  | YouTube / Review |
 | 25 | 2026-12-23 |  |  | YouTube / Review |
 
