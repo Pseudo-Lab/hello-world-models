@@ -75,6 +75,7 @@ nav:
   - DreamerV2 (2021): review/dreamer-v2.md
   - DreamerV3 (2023): review/dreamer-v3.md
   - DreamerV4 (2025): review/dreamer-v4.md
+  - Few-Shot Residual Adaptation of Pretrained Latent World Models (2026): review/few-shot-residual-adaptation.md
 - Sequence-Based World Models:
   - Trajectory Transformer (2021): review/trajectory-transformer.md
 - Predictive World Models:
