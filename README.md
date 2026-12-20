@@ -47,7 +47,7 @@
 | 17 | 2026-10-28 | 송용휘 | [World Model for Robot Learning Survey](https://arxiv.org/abs/2605.00080) (arXiv 2026) | [YouTube](https://youtu.be/yyoIG9iJilM) / [Review](https://pseudo-lab.github.io/hello-world-models/review/wm-robot-survey/) |
 | 18 | 2026-11-04 | 허채연 | [Video World Models with Long-term Spatial Memory](https://arxiv.org/abs/2506.05284) (NeurIPS 2025) | [YouTube](https://www.youtube.com/watch?v=Bi75Ug8S_cg ) / Review |
 | 19 | 2026-11-11 | 이우진 | [World Action Models are Zero-shot Policies](https://dreamzero0.github.io/)<br>(arXiv 2026) | [YouTube](https://youtu.be/C_ZT7WAxC14 ) / Review |
-| 20 | 2026-11-18 | 김해람 | [Few-Shot Residual Adaptation of Pretrained Latent World Models](https://arxiv.org/abs/2611.13592)<br>(arXiv 2026) | [YouTube](https://www.youtube.com/watch?v=-2imsIjTkHo&list=PLyP9gclj-bv5Iyw74oNIj47zwbka8MAFz&index=1) / Review |
+| 20 | 2026-11-18 | 김해람 | [Few-Shot Residual Adaptation of Pretrained Latent World Models](https://arxiv.org/abs/2611.13592)<br>(arXiv 2026) | [YouTube](https://www.youtube.com/watch?v=-2imsIjTkHo&list=PLyP9gclj-bv5Iyw74oNIj47zwbka8MAFz&index=1) / [Review](https://pseudo-lab.github.io/hello-world-models/review/few-shot-residual-adaptation/) |
 | 21 | 2026-11-25 | 김민수 | [MLE-World: Predicting Machine Learning Experiment Outcomes with a Learned World Model](https://mle-world.github.io/assets/paper-draft.pdf?v=198c1183fbe0) (arXiv 2026) | [YouTube](https://youtu.be/3hEk6FF_9dY) / Review |
 | 22 | 2026-12-02 | 유정화 |  | YouTube / Review |
 | 23 | 2026-12-09 | 유지형 | [Mundo:Towards Customizable World Models](https://arxiv.org/abs/2611.37932)<br>(arXiv 2026) | YouTube / [Review](https://pseudo-lab.github.io/hello-world-models/review/mundo/) |
